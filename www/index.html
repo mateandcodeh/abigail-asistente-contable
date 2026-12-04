@@ -1,0 +1,3970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abigail asistente contable  PRO v9.2 — Sistema Integral, Planillas Editables & Abigail OpenRouter Free Auto</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-elev: #121a30;
+    --bg-card: #17213b;
+    --bg-card-2: #1d2948;
+    --text: #eef2ff;
+    --muted: #9aa7c7;
+    --border: rgba(148, 163, 184, 0.18);
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --err: #ef4444;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f4f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-2: #eef3fa;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.12);
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --err: #dc2626;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 16px 20px 56px;
+  }
+
+  header.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+  }
+
+  @media (min-width: 821px) {
+    header.topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #fff;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .brand p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+  .stats-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .pill {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .pill .val { font-family: var(--mono); color: var(--accent); }
+
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  button, input, select, textarea { font-family: inherit; color: var(--text); }
+
+  button {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  button:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  button.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent;
+    color: #fff;
+  }
+
+  button.ok-btn {
+    background: rgba(34, 197, 94, 0.16);
+    border-color: rgba(34, 197, 94, 0.45);
+    color: var(--ok);
+  }
+
+  button.warn-btn {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: var(--warn);
+  }
+
+  button.danger-btn {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: var(--err);
+  }
+
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+
+  .tab-btn {
+    padding: 9px 14px;
+    border-radius: 11px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+    border-color: var(--accent);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
+  .grid-2-equal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  @media (max-width: 980px) {
+    .grid-2, .grid-2-equal, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .card + .card { margin-top: 16px; }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title { margin: 0; font-size: 1.05rem; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  .mono { font-family: var(--mono); }
+
+  .level-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+
+  @media (max-width: 820px) {
+    .app-shell { padding: 10px 12px 42px; }
+    header.topbar { position: static; padding: 10px 12px; gap: 8px; }
+    .brand { gap: 8px; }
+    .brand-badge { width: 34px; height: 34px; font-size: 0.9rem; border-radius: 9px; }
+    .brand h1 { font-size: 1rem; }
+    .brand p { font-size: 0.72rem; line-height: 1.25; }
+    .stats-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .stats-bar .pill { justify-content: space-between; padding: 5px 10px; font-size: 0.76rem; }
+    .header-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .header-actions button { padding: 6px 8px; font-size: 0.78rem; width: 100%; }
+    nav.tabs { margin: 10px 0; gap: 6px; }
+    .tab-btn { padding: 8px 11px; font-size: 0.82rem; flex: 1 1 auto; justify-content: center; }
+    .level-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .card { padding: 13px; border-radius: 12px; }
+  }
+
+  .level-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .level-card.selected { border-color: var(--accent); background: var(--bg-card-2); }
+  .level-card.locked { opacity: 0.55; }
+
+  .progress-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--ok));
+    transition: width 0.25s ease;
+  }
+
+  .challenge-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+  .ch-dot {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.78rem;
+    font-family: var(--mono);
+    border-radius: 8px;
+  }
+
+  .ch-dot.solved { background: rgba(34, 197, 94, 0.22); border-color: var(--ok); color: var(--ok); }
+  .ch-dot.near { background: rgba(245, 158, 11, 0.22); border-color: var(--warn); color: var(--warn); }
+  .ch-dot.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .tag.integrador {
+    background: rgba(129, 140, 248, 0.18);
+    color: var(--accent-2);
+    border-color: rgba(129, 140, 248, 0.35);
+  }
+
+  .statement-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 11px;
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+
+  .option-list { display: grid; gap: 8px; margin: 12px 0; }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+
+  .option-btn .key-badge {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+
+  .option-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.13); }
+
+  .journal-builder {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+
+  .acc-edit-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .acc-custom-input { font-size: 0.8rem; padding: 5px 7px; min-height: 28px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 5px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th {
+    color: var(--muted);
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: rgba(148, 163, 184, 0.06);
+  }
+  td.num, th.num { text-align: right; font-family: var(--mono); }
+
+  input, select, textarea {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    min-height: 30px;
+    width: 100%;
+  }
+
+  input[type="number"] { text-align: right; font-family: var(--mono); }
+
+  .feedback-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.ok { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.45); }
+  .feedback-box.near { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); }
+  .feedback-box.err { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); }
+
+  .balance-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--bg-card-2);
+    margin-top: 10px;
+    font-size: 0.84rem;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .balanced { color: var(--ok); font-weight: 700; }
+  .unbalanced { color: var(--err); font-weight: 700; }
+
+  .kardex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  @media (max-width: 700px) { .kardex-grid { grid-template-columns: 1fr; } }
+
+  .kpi {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+
+  .kpi .label { font-size: 0.74rem; color: var(--muted); }
+  .kpi .value { font-size: 1rem; font-weight: 700; font-family: var(--mono); margin-top: 2px; }
+
+  .event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .event-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .t-account-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .t-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px;
+  }
+  .t-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; border-top: 1px solid var(--border); padding-top: 6px; font-family: var(--mono); font-size: 0.78rem; }
+  .t-col-h { font-weight: 700; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; margin-bottom: 4px; }
+  .t-col-r { text-align: right; }
+
+  .abigail-dock {
+    position: fixed;
+    right: 18px;
+    bottom: 14px;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(420px, calc(100vw - 24px));
+    pointer-events: none;
+  }
+
+  .abigail-dock > * { pointer-events: auto; }
+
+  .abigail-bubble {
+    display: none !important;
+    background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 16px 16px 6px 16px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: abigailPopIn 0.24s ease-out;
+  }
+
+  .abigail-bubble.open { display: block !important; }
+
+  .abigail-bubble-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .abigail-bubble-title { font-size: 0.76rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+
+  .abigail-bubble-close {
+    background: transparent !important;
+    border: none !important;
+    color: var(--muted) !important;
+    padding: 0 4px !important;
+    min-height: 0 !important;
+    font-size: 0.92rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .abigail-bubble-close:hover { color: var(--text) !important; }
+  .abigail-quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .abigail-quick-prompts button { font-size: 0.72rem; padding: 4px 8px; min-height: 0; border-radius: 999px; }
+
+  .abigail-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(18, 26, 48, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+    padding: 5px 10px 5px 5px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+  }
+
+  .abigail-avatar-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--accent) !important;
+    background: radial-gradient(circle at 30% 25%, #38bdf8, #4f46e5) !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .abigail-avatar-btn:hover { transform: translateY(-2px) scale(1.04); }
+  .abigail-svg { width: 38px; height: 38px; overflow: visible; }
+  .ab-body { transform-origin: 32px 54px; animation: abigailIdle 2.6s ease-in-out infinite; }
+  .ab-arm-r { transform-origin: 43px 38px; animation: abigailWave 2.6s ease-in-out infinite; }
+  .ab-eye { transform-origin: center; animation: abigailBlink 4.2s infinite; }
+  .abigail-dock.mood-happy .abigail-svg .ab-body { animation: abigailJump 0.55s ease 2; }
+  .abigail-dock.mood-near .abigail-svg .ab-body,
+  .abigail-dock.mood-wrong .abigail-svg .ab-body { animation: abigailThink 0.55s ease-in-out 2; }
+
+  .abigail-name-chip { font-size: 0.78rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .abigail-mini-btn { font-size: 0.72rem !important; padding: 4px 8px !important; min-height: 0 !important; border-radius: 999px !important; }
+
+  @keyframes abigailIdle { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+  @keyframes abigailWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-12deg); } }
+  @keyframes abigailBlink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+  @keyframes abigailJump { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-6px) scale(1.04); } }
+  @keyframes abigailThink { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-5deg); } 70% { transform: rotate(5deg); } }
+  @keyframes abigailPopIn { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+    z-index: 60;
+    font-size: 0.85rem;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .exam-banner {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.16), rgba(56, 189, 248, 0.16));
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .stacked-edit-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+  .stacked-edit-group input,
+  .stacked-edit-group select,
+  .stacked-edit-group textarea {
+    width: 100%;
+    min-height: 29px;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    border-radius: 7px;
+  }
+  .abigail-chat-form {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .abigail-chat-form textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 7px 9px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+    resize: vertical;
+  }
+  .abigail-endpoint-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .abigail-endpoint-box input,
+  .abigail-endpoint-box select,
+  .abigail-endpoint-box textarea {
+    font-size: 0.78rem;
+    padding: 6px 8px;
+    min-height: 28px;
+  }
+  .abigail-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .abigail-rule-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.75rem;
+  }
+  .abigail-rule-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">CM</div>
+      <div>
+        <h1>ContaMaster PRO <span class="tag">v9.2 Free Auto + Brain</span></h1>
+        <p>50 desafíos · Libro Diario · Mayorización · Pre-Balance · Balance Final · Abigail Modelos Free + Cerebro Nube</p>
+      </div>
+    </div>
+
+    <div class="stats-bar" aria-label="Estadísticas del jugador">
+      <div class="pill">Puntos <span class="val" id="stat-points">0</span></div>
+      <div class="pill">Racha <span class="val" id="stat-streak">0</span></div>
+      <div class="pill">Resueltos <span class="val" id="stat-solved">0/50</span></div>
+      <div class="pill">¡Casi! <span class="val" id="stat-near">0</span></div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="ok-btn" id="btn-cloud-sync" title="Guardar progreso en Supabase">Cloud Sync</button>
+      <button type="button" id="btn-theme" title="Cambiar tema claro/oscuro">Tema</button>
+      <button type="button" id="btn-export" title="Exportar progreso y datos en JSON">Exportar JSON</button>
+      <button type="button" id="btn-import" title="Importar progreso y datos desde JSON">Importar JSON</button>
+      <input type="file" id="import-file-input" accept="application/json" class="sr-only">
+      <button type="button" class="danger-btn" id="btn-reset" title="Reiniciar progreso">Reiniciar</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones principales">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="game">Desafíos (50)</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lab">Diario & Mayorización</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="prebalance">Hoja Pre-Balance & Balance Final</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="events">Eventos Editables (Conciliación / Depuración)</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cmv-bank">CMV & Conciliación</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary">Plan de Cuentas Editable</button>
+  </nav>
+
+  <!-- TAB 1: JUEGO DE 50 DESAFÍOS -->
+  <section id="view-game" class="view active" role="tabpanel">
+    <div class="level-strip" id="level-strip"></div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="level-heading">Nivel 1 · Fundamentos</h2>
+              <div class="muted" id="level-desc">Ecuación patrimonial, naturaleza de cuentas y partida doble inicial.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="warn-btn" id="btn-review-near">Repasar "¡Casi!" (<span id="near-count-btn">0</span>)</button>
+              <button type="button" class="primary" id="btn-start-exam">Examen de Nivel (Cronómetro)</button>
+            </div>
+          </div>
+
+          <div id="exam-banner" class="exam-banner" style="display:none;">
+            <div>
+              <strong>Modo Examen de Nivel</strong> — Respondé los 10 desafíos del nivel antes de que termine el tiempo.
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span class="pill">Tiempo: <span class="val" id="exam-timer">05:00</span></span>
+              <span class="pill">Aciertos: <span class="val" id="exam-score">0/10</span></span>
+              <button type="button" class="danger-btn" id="btn-stop-exam">Salir del examen</button>
+            </div>
+          </div>
+
+          <div class="challenge-selector" id="challenge-selector" aria-label="Selector de desafíos del nivel"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="tag" id="ch-badge">Desafío #1</span>
+              <span class="tag integrador" id="ch-integrador" style="display:none;">Ciclo Integrador</span>
+              <span class="muted" id="ch-status-label">Pendiente</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-randomize-ch" title="Generar nuevos importes y cuentas dinámicas">Nuevos datos</button>
+              <button type="button" id="btn-hint">Pista (-15 pts)</button>
+            </div>
+          </div>
+
+          <div class="statement-box" id="ch-statement"></div>
+          <div id="ch-interactive-area"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <button type="button" class="primary" id="btn-check">Verificar respuesta (Enter)</button>
+            <button type="button" class="ok-btn" id="btn-send-to-lab">Enviar asiento al Diario</button>
+            <button type="button" id="btn-prev-ch">Anterior</button>
+            <button type="button" id="btn-next-ch">Siguiente</button>
+          </div>
+
+          <div id="ch-feedback" class="feedback-box" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h2 class="card-title">Resumen de Medallas por Nivel</h2>
+          <p class="muted">Aprobá el Examen de Nivel con 70% o más para obtener la medalla de nivel.</p>
+          <div id="medals-list"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: LIBRO DIARIO & MAYORIZACIÓN -->
+  <section id="view-lab" class="view" role="tabpanel">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Hoja del Libro Diario (Asientos Simples y Compuestos)</h2>
+              <div class="muted">Registrá asientos con cuentas del plan o nombres personalizados. Todo pase actualiza Mayorización, Pre-Balance y Balance Final.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-add-line">+ Agregar línea</button>
+              <button type="button" class="primary" id="btn-post-entry">Mayorizar Asiento</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div>
+              <label for="lab-date" class="muted" style="display:block; margin-bottom:4px;">Fecha</label>
+              <input type="date" id="lab-date">
+            </div>
+            <div style="grid-column: span 2;">
+              <label for="lab-concept" class="muted" style="display:block; margin-bottom:4px;">Concepto / Comprobante</label>
+              <input type="text" id="lab-concept" placeholder="Ej.: Factura A N° 0001-00004521 — Compra mercaderías">
+            </div>
+          </div>
+
+          <div class="journal-builder">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:43%;">Cuenta (desplegable o editable)</th>
+                  <th style="width:17%;">Rubro</th>
+                  <th class="num" style="width:17%;">Debe ($)</th>
+                  <th class="num" style="width:17%;">Haber ($)</th>
+                  <th style="width:6%;"></th>
+                </tr>
+              </thead>
+              <tbody id="builder-rows"></tbody>
+            </table>
+          </div>
+
+          <div id="abigail-live-entry-audit" class="feedback-box show" style="margin-top:10px; background:rgba(56, 189, 248, 0.08); border-color:rgba(56, 189, 248, 0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>Diagnóstico en tiempo real de Abigail sobre este asiento</strong>
+              <button type="button" class="abigail-mini-btn" id="btn-abigail-audit-now">Preguntarle a Abigail</button>
+            </div>
+            <div id="abigail-live-audit-list" style="margin-top:6px; font-size:0.82rem;"></div>
+          </div>
+
+          <div class="balance-status" id="builder-balance">
+            <div>Total Debe: <strong class="mono" id="b-total-debe">0.00</strong> · Total Haber: <strong class="mono" id="b-total-haber">0.00</strong></div>
+            <div id="b-diff-badge" class="unbalanced">Diferencia: 0.00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Libro Diario Registrado</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-load-sample-cycle">Cargar ciclo de ejemplo</button>
+              <button type="button" class="danger-btn" id="btn-clear-lab">Vaciar Diario</button>
+            </div>
+          </div>
+          <div class="journal-builder" style="margin-top:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asiento</th>
+                  <th>Fecha / Concepto</th>
+                  <th>Cuenta</th>
+                  <th class="num">Debe</th>
+                  <th class="num">Haber</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="journal-log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Hoja de Mayorización (Saldos y Cuentas T)</h2>
+              <div class="muted">Resumen tabular y fichas T por cuenta a partir del Libro Diario.</div>
+            </div>
+            <span class="tag">En vivo</span>
+          </div>
+          <div class="journal-builder" style="margin-top:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cuenta</th>
+                  <th>Rubro</th>
+                  <th class="num">Debe</th>
+                  <th class="num">Haber</th>
+                  <th class="num">Saldo Deudor</th>
+                  <th class="num">Saldo Acreedor</th>
+                </tr>
+              </thead>
+              <tbody id="mayor-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Fichas de Mayor en T</h2>
+            <span class="muted">Movimientos detallados por cuenta</span>
+          </div>
+          <div id="t-accounts-grid" class="t-account-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: HOJA DE TRABAJO DE PRE-BALANCE & BALANCE FINAL -->
+  <section id="view-prebalance" class="view" role="tabpanel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Hoja de Trabajo de Pre-Balance (Sumas, Saldos, Ajustes y Estados)</h2>
+          <div class="muted">Incluye columnas de Sumas, Saldos del Mayor y clasificación hacia Estado de Resultados y Estado de Situación Patrimonial.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="ok-btn" id="btn-generate-closing">Generar Asiento de Refundición / Cierre</button>
+        </div>
+      </div>
+
+      <div class="journal-builder" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Cuenta</th>
+              <th>Rubro</th>
+              <th class="num">Sumas Debe</th>
+              <th class="num">Sumas Haber</th>
+              <th class="num">Saldo Deudor</th>
+              <th class="num">Saldo Acreedor</th>
+              <th class="num">R. Negativo</th>
+              <th class="num">R. Positivo</th>
+              <th class="num">Activo / Reg.</th>
+              <th class="num">Pasivo / PN / Reg.</th>
+            </tr>
+          </thead>
+          <tbody id="prebalance-body"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="2">TOTALES ANTES DE RESULTADO NETO</th>
+              <th class="num" id="pb-sum-d">0.00</th>
+              <th class="num" id="pb-sum-h">0.00</th>
+              <th class="num" id="pb-sal-d">0.00</th>
+              <th class="num" id="pb-sal-h">0.00</th>
+              <th class="num" id="pb-rn">0.00</th>
+              <th class="num" id="pb-rp">0.00</th>
+              <th class="num" id="pb-act">0.00</th>
+              <th class="num" id="pb-pas-pn">0.00</th>
+            </tr>
+            <tr>
+              <th colspan="6">RESULTADO DEL EJERCICIO (Ganancia / Pérdida Neta)</th>
+              <th class="num" id="pb-res-rn">0.00</th>
+              <th class="num" id="pb-res-rp">0.00</th>
+              <th class="num" id="pb-res-act">0.00</th>
+              <th class="num" id="pb-res-pas-pn">0.00</th>
+            </tr>
+            <tr>
+              <th colspan="6">TOTALES FINALES IGUALADOS</th>
+              <th class="num" id="pb-fin-rn">0.00</th>
+              <th class="num" id="pb-fin-rp">0.00</th>
+              <th class="num" id="pb-fin-act">0.00</th>
+              <th class="num" id="pb-fin-pas-pn">0.00</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="balance-status" id="pb-check">
+        <span>Verificación de igualdad contable:</span>
+        <span id="pb-status-text" class="balanced">Cuadrado</span>
+      </div>
+    </div>
+
+    <div class="grid-2-equal" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Balance Final — Estado de Resultados</h2>
+          <span class="tag" id="er-result-tag">Resultado: $0.00</span>
+        </div>
+        <div class="journal-builder" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Concepto / Cuenta</th>
+                <th>Clasificación</th>
+                <th class="num">Importe ($)</th>
+              </tr>
+            </thead>
+            <tbody id="final-er-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Balance Final — Estado de Situación Patrimonial</h2>
+          <span class="tag" id="esp-eq-tag">Ecuación verificada</span>
+        </div>
+        <div class="journal-builder" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Rubro / Cuenta</th>
+                <th>Sección</th>
+                <th class="num">Importe ($)</th>
+              </tr>
+            </thead>
+            <tbody id="final-esp-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EVENTOS CONTABLES EDITABLES -->
+  <section id="view-events" class="view" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Eventos Contables Predefinidos y Editables</h2>
+            <div class="muted">Incluye Conciliación Bancaria, Depuración de Deudores / Previsión, Amortizaciones, Devengamientos, Arqueo de Caja, etc. Podés editarlos o crear nuevos y enviarlos al Libro Diario.</div>
+          </div>
+          <button type="button" id="btn-reset-events">Restaurar eventos base</button>
+        </div>
+
+        <div id="events-list" class="event-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="event-form-title">Crear / Editar Evento Contable</h2>
+          <span class="tag">Editable</span>
+        </div>
+
+        <div style="display:grid; gap:10px;">
+          <div>
+            <label for="ev-name" class="muted" style="display:block; margin-bottom:4px;">Nombre del evento</label>
+            <input type="text" id="ev-name" placeholder="Ej.: Depuración de deudor moroso a gestión judicial">
+          </div>
+          <div class="stacked-edit-group">
+            <div>
+              <label for="ev-category" class="muted" style="display:block; margin-bottom:4px;">Categoría</label>
+              <select id="ev-category">
+                <option value="Depuración de Deudores">Depuración de Deudores</option>
+                <option value="Conciliación Bancaria">Conciliación Bancaria</option>
+                <option value="Amortizaciones / Ajustes">Amortizaciones / Ajustes</option>
+                <option value="Devengamientos">Devengamientos</option>
+                <option value="Arqueo de Caja">Arqueo de Caja</option>
+                <option value="Operación Comercial">Operación Comercial</option>
+              </select>
+            </div>
+            <div>
+              <label for="ev-amount" class="muted" style="display:block; margin-bottom:4px;">Importe base sugerido ($)</label>
+              <input type="number" step="0.01" id="ev-amount" value="15000">
+            </div>
+          </div>
+          <div>
+            <label for="ev-desc" class="muted" style="display:block; margin-bottom:4px;">Explicación / Criterio contable</label>
+            <textarea id="ev-desc" rows="2" placeholder="Describí cuándo ocurre este evento y cómo afecta las cuentas..."></textarea>
+          </div>
+
+          <div class="journal-builder" style="margin:0;">
+            <div class="muted" style="margin-bottom:6px;">Líneas del asiento modelo (podés usar el importe del evento o montos fijos):</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Cuenta</th>
+                  <th class="num">Debe ($)</th>
+                  <th class="num">Haber ($)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ev-lines-body"></tbody>
+            </table>
+            <button type="button" id="btn-ev-add-line" style="margin-top:8px;">+ Línea de asiento</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="primary" id="btn-save-event">Guardar Evento</button>
+            <button type="button" class="ok-btn" id="btn-apply-event-to-lab">Cargar en Libro Diario</button>
+            <button type="button" id="btn-new-event">Nuevo evento limpio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CMV & CONCILIACIÓN BANCARIA CON KARDEX PASO A PASO -->
+  <section id="view-cmv-bank" class="view" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Simulador de CMV y Ficha Kardex Paso a Paso</h2>
+            <div class="muted">Compará PEPS, UEPS y PPP y revisá el saldo de unidades y valor tras cada movimiento.</div>
+          </div>
+          <button type="button" id="btn-sample-kardex">Cargar ejemplo</button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div style="flex:1; min-width:180px;">
+            <label for="cmv-method" class="muted" style="display:block; margin-bottom:4px;">Método de valuación</label>
+            <select id="cmv-method">
+              <option value="PPP">PPP — Precio Promedio Ponderado</option>
+              <option value="PEPS">PEPS (FIFO) — Primero Entrado, Primero Salido</option>
+              <option value="UEPS">UEPS (LIFO) — Último Entrado, Primero Salido</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <button type="button" id="btn-add-kardex-row">+ Movimiento</button>
+            <button type="button" class="primary" id="btn-calc-cmv">Calcular Kardex</button>
+          </div>
+        </div>
+
+        <div class="journal-builder" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th class="num">Unidades</th>
+                <th class="num">Costo Unit. ($)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="kardex-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="kardex-grid">
+          <div class="kpi">
+            <div class="label">CMV Total</div>
+            <div class="value" id="kpi-cmv">$0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Existencia Final ($)</div>
+            <div class="value" id="kpi-ef-val">$0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Unidades en Stock</div>
+            <div class="value" id="kpi-ef-qty">0 u.</div>
+          </div>
+        </div>
+
+        <div class="journal-builder">
+          <div class="muted" style="margin-bottom:6px;"><strong>Ficha Kardex Movimiento por Movimiento:</strong></div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Operación</th>
+                <th class="num">Cant.</th>
+                <th class="num">C.U. / PPP</th>
+                <th class="num">CMV Mov.</th>
+                <th class="num">Stock Final (u.)</th>
+                <th class="num">Valuación Final ($)</th>
+              </tr>
+            </thead>
+            <tbody id="kardex-ledger-body"></tbody>
+          </table>
+        </div>
+
+        <div id="cmv-detail" class="muted" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Conciliación Bancaria</h2>
+            <div class="muted">Conciliá saldo contable (Banco c/c) contra extracto bancario y pasá ajustes al Diario.</div>
+          </div>
+          <button type="button" id="btn-sample-bank">Cargar caso bancario</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div>
+            <label for="bank-book-init" class="muted" style="display:block; margin-bottom:4px;">Saldo Contable ($)</label>
+            <input type="number" id="bank-book-init" step="0.01" value="120000">
+          </div>
+          <div>
+            <label for="bank-stmt-init" class="muted" style="display:block; margin-bottom:4px;">Saldo Extracto ($)</label>
+            <input type="number" id="bank-stmt-init" step="0.01" value="135000">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="primary" style="width:100%;" id="btn-calc-bank">Conciliar</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <select id="bank-item-type" style="max-width:260px;">
+            <option value="cheque_pend">Cheque emitido pendiente de cobro (Resta al Extracto)</option>
+            <option value="dep_trans">Depósito en tránsito (Suma al Extracto)</option>
+            <option value="gasto_banc">Gastos/Comisiones bancarias (Resta a Libros)</option>
+            <option value="cred_banc">Acreditación cobro/intereses (Suma a Libros)</option>
+          </select>
+          <input type="number" id="bank-item-amt" step="0.01" placeholder="Monto ($)" style="max-width:140px;">
+          <button type="button" id="btn-add-bank-item">+ Agregar partida</button>
+        </div>
+
+        <div class="journal-builder" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Partida conciliatoria</th>
+                <th>Ajusta a</th>
+                <th class="num">Monto</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bank-items-body"></tbody>
+          </table>
+        </div>
+
+        <div class="kardex-grid">
+          <div class="kpi">
+            <div class="label">Saldo Contable Conciliado</div>
+            <div class="value" id="kpi-bank-book">$0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Saldo Extracto Conciliado</div>
+            <div class="value" id="kpi-bank-stmt">$0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Diferencia Residual</div>
+            <div class="value" id="kpi-bank-diff">$0.00</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="ok-btn" id="btn-bank-adjust-to-lab">Enviar ajustes contables (Libros) al Diario</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PLAN DE CUENTAS EDITABLE -->
+  <section id="view-glossary" class="view" role="tabpanel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Plan de Cuentas Editable (Agregar, Modificar y Consultar)</h2>
+          <div class="muted">Agregá nuevas cuentas o modificá su naturaleza y nota. Los cambios se guardan en el navegador y quedan disponibles en el Diario y Desafíos.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="search" id="glossary-search" placeholder="Buscar cuenta o rubro..." style="max-width:240px;">
+          <button type="button" id="btn-reset-accounts">Restaurar plan base</button>
+        </div>
+      </div>
+
+      <div class="journal-builder" style="margin-top:8px;">
+        <div class="muted" style="margin-bottom:6px;"><strong>Agregar o actualizar cuenta:</strong></div>
+        <div class="grid-3">
+          <input type="text" id="new-acc-name" placeholder="Nombre de cuenta (ej.: Deudores Morosos)">
+          <select id="new-acc-type">
+            <option value="Activo">Activo</option>
+            <option value="Pasivo">Pasivo</option>
+            <option value="Patrimonio Neto">Patrimonio Neto</option>
+            <option value="Regularizadora de Activo">Regularizadora de Activo</option>
+            <option value="Resultado Positivo">Resultado Positivo</option>
+            <option value="Resultado Negativo">Resultado Negativo</option>
+          </select>
+          <input type="text" id="new-acc-note" placeholder="Nota práctica (ej.: Créditos vencidos en gestión de cobro)">
+        </div>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <button type="button" class="primary" id="btn-add-account">Guardar cuenta en el Plan</button>
+        </div>
+      </div>
+
+      <div class="journal-builder" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Cuenta</th>
+              <th>Naturaleza</th>
+              <th>Aumenta por</th>
+              <th>Disminuye por</th>
+              <th>Saldo habitual</th>
+              <th>Nota práctica</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="glossary-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "contamaster_pro_v9_state";
+
+  const DEFAULT_ACCOUNTS = [
+    { name: "Faltante de Caja", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Diferencia negativa detectada en arqueo de caja." },
+    { name: "Sobrante de Caja", type: "Resultado Positivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Diferencia positiva detectada en arqueo de caja." },
+    { name: "Caja", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Efectivo y valores equiparables en poder del ente." },
+    { name: "Banco Nación c/c", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Fondos depositados en cuenta corriente bancaria." },
+    { name: "Valores a Depositar", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Cheques de terceros recibidos listos para depositar." },
+    { name: "Deudores por Ventas", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Créditos en cuenta corriente por ventas a plazo." },
+    { name: "Deudores Morosos", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Clientes en mora de pago sin pasar aún a juicio." },
+    { name: "Deudores en Gestión Judicial", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Créditos en trámite judicial de cobro." },
+    { name: "Documentos a Cobrar", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Créditos instrumentados mediante pagarés." },
+    { name: "Previsión Deudores Incobrables", type: "Regularizadora de Activo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Resta saldo a Deudores por Ventas; se constituye con quebranto estimado." },
+    { name: "Mercaderías", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Bienes destinados a la venta habitual sin transformación." },
+    { name: "Seguros Pagados por Adelantado", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Prima abonada por anticipado; se devenga con el transcurso del tiempo." },
+    { name: "Alquileres Cobrados por Adelantado", type: "Pasivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Obligación de ceder el uso del inmueble; se devenga a favor (GP)." },
+    { name: "Muebles y Útiles", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Bienes de uso (escritorios, sillas, estanterías)." },
+    { name: "Rodados", type: "Activo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Vehículos afectados a la actividad del ente." },
+    { name: "Depreciación Acumulada Rodados", type: "Regularizadora de Activo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Acumula el desgaste de rodados; disminuye el valor residual del bien." },
+    { name: "Proveedores", type: "Pasivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Deudas en cuenta corriente por compras de mercaderías." },
+    { name: "Obligaciones a Pagar", type: "Pasivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Deudas documentadas mediante pagarés firmados." },
+    { name: "Alquileres a Pagar", type: "Pasivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Alquiler devengado pendiente de cancelación." },
+    { name: "Sueldos y Jornales a Pagar", type: "Pasivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Remuneraciones devengadas a favor del personal pendientes de pago." },
+    { name: "Capital Social", type: "Patrimonio Neto", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Aporte inicial y suscripciones de los socios/accionistas." },
+    { name: "Resultados Acumulados", type: "Patrimonio Neto", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Ganancias o pérdidas de ejercicios anteriores no asignadas." },
+    { name: "Ventas", type: "Resultado Positivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Ingreso principal por venta de bienes o servicios." },
+    { name: "Alquileres Ganados", type: "Resultado Positivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Ingreso devengado por alquileres a favor." },
+    { name: "Intereses Ganados", type: "Resultado Positivo", inc: "Haber", dec: "Debe", bal: "Acreedor", note: "Rendimiento financiero devengado a favor." },
+    { name: "Costo de Mercaderías Vendidas", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Costo de las unidades vendidas en el período." },
+    { name: "Alquileres Perdidos", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Gasto devengado por uso de inmueble ajeno." },
+    { name: "Sueldos y Jornales", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Costo laboral devengado por el trabajo del personal." },
+    { name: "Intereses Perdidos", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Costo financiero devengado por financiación o mora." },
+    { name: "Depreciación de Rodados", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Pérdida/costo por depreciación periódica de rodados." },
+    { name: "Quebranto por Deudores Incobrables", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Resultado negativo por incobrabilidad real o prevista." },
+    { name: "Gastos Bancarios", type: "Resultado Negativo", inc: "Debe", dec: "Haber", bal: "Deudor", note: "Comisiones, mantenimiento y cargos cobrados por el banco." }
+  ];
+
+  const DEFAULT_EVENTS = [
+    { id: "ev-arqueo-faltante", name: "Arqueo de Caja: Faltante de Efectivo", category: "Arqueo de Caja", amount: 5000, desc: "El efectivo contado en el arqueo es menor al saldo contable de Caja; se registra el faltante.", lines: [{ acc: "Faltante de Caja", dRatio: 1, hRatio: 0 }, { acc: "Caja", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-arqueo-sobrante", name: "Arqueo de Caja: Sobrante de Efectivo", category: "Arqueo de Caja", amount: 3500, desc: "El efectivo contado en el arqueo supera el saldo contable de Caja; se registra el sobrante.", lines: [{ acc: "Caja", dRatio: 1, hRatio: 0 }, { acc: "Sobrante de Caja", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-dep-moroso", name: "Reclasificación a Deudor Moroso", category: "Depuración de Deudores", amount: 18000, desc: "Cliente vencido que no abonó a término pero continúa en gestión ordinaria.", lines: [{ acc: "Deudores Morosos", dRatio: 1, hRatio: 0 }, { acc: "Deudores por Ventas", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-dep-incobrable-prev", name: "Baja de Incobrable contra Previsión", category: "Depuración de Deudores", amount: 12000, desc: "Se da de baja un crédito incobrable utilizando la previsión constituida previamente.", lines: [{ acc: "Previsión Deudores Incobrables", dRatio: 1, hRatio: 0 }, { acc: "Deudores por Ventas", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-dep-quebranto", name: "Quebranto Directo por Incobrabilidad", category: "Depuración de Deudores", amount: 9500, desc: "Incobrabilidad no prevista o que supera la previsión existente.", lines: [{ acc: "Quebranto por Deudores Incobrables", dRatio: 1, hRatio: 0 }, { acc: "Deudores por Ventas", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-conc-gastos", name: "Conciliación Bancaria: Comisiones / Gastos", category: "Conciliación Bancaria", amount: 4500, desc: "Ajuste en libros por comisiones y gastos debitados en el extracto bancario.", lines: [{ acc: "Gastos Bancarios", dRatio: 1, hRatio: 0 }, { acc: "Banco Nación c/c", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-conc-acred", name: "Conciliación Bancaria: Acreditación en Cuenta", category: "Conciliación Bancaria", amount: 14000, desc: "Ajuste en libros por cobranza o intereses acreditados por el banco.", lines: [{ acc: "Banco Nación c/c", dRatio: 1, hRatio: 0 }, { acc: "Intereses Ganados", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-amort-rodados", name: "Amortización / Depreciación del Período", category: "Amortizaciones / Ajustes", amount: 25000, desc: "Reconocimiento del desgaste periódico de bienes de uso (Rodados).", lines: [{ acc: "Depreciación de Rodados", dRatio: 1, hRatio: 0 }, { acc: "Depreciación Acumulada Rodados", dRatio: 0, hRatio: 1 }] },
+    { id: "ev-dev-alquiler", name: "Devengamiento de Alquileres del Mes", category: "Devengamientos", amount: 16000, desc: "Devengamiento del gasto mensual de alquiler pendiente de pago.", lines: [{ acc: "Alquileres Perdidos", dRatio: 1, hRatio: 0 }, { acc: "Alquileres a Pagar", dRatio: 0, hRatio: 1 }] }
+  ];
+
+  const LEVELS = [
+    { id: 1, name: "Nivel 1 · Fundamentos", desc: "Ecuación patrimonial, naturaleza de cuentas y partida doble inicial." },
+    { id: 2, name: "Nivel 2 · Compras y Ventas", desc: "Mercaderías, proveedores, deudores, documentos y medios de pago." },
+    { id: 3, name: "Nivel 3 · Devengamientos", desc: "Alquileres, sueldos, intereses y seguros devengados en el tiempo." },
+    { id: 4, name: "Nivel 4 · Ajustes y Cierre", desc: "Depreciaciones, previsión para incobrables, CMV y regularizadoras." },
+    { id: 5, name: "Nivel 5 · Integradores PRO", desc: "Asientos compuestos, ciclos completos, conciliación y pre-balance." }
+  ];
+
+  const CHALLENGE_TEMPLATES = [
+    { id: 1, level: 1, type: "mcq", topic: "Ecuación Patrimonial", prompt: "Si el Activo es de ${A} y el Pasivo es de ${P}, ¿cuál es el Patrimonio Neto?", options: ["${PN}", "${A_PLUS_P}", "${P_MINUS_A}", "0"], ans: 0, near: 1, hint: "Recordá la ecuación patrimonial: Activo = Pasivo + Patrimonio Neto.", explain: "Patrimonio Neto = Activo (${A}) - Pasivo (${P}) = ${PN}." },
+    { id: 2, level: 1, type: "mcq", topic: "Naturaleza de Cuentas", prompt: "¿Cuál de estas cuentas es de ACTIVO?", options: ["Valores a Depositar", "Proveedores", "Capital Social", "Ventas"], ans: 0, near: 1, hint: "Los cheques de terceros recibidos para depositar representan un valor a favor.", explain: "Valores a Depositar es Activo; Proveedores es Pasivo, Capital Social es PN y Ventas es Resultado Positivo." },
+    { id: 3, level: 1, type: "mcq", topic: "Partida Doble", prompt: "Cuando una cuenta de ACTIVO aumenta, ¿por dónde se registra?", options: ["Por el DEBE", "Por el HABER", "Solo en notas", "Según el saldo anterior"], ans: 0, near: 1, hint: "El Activo nace y crece en el Debe.", explain: "Las cuentas de Activo aumentan por el DEBE y disminuyen por el HABER." },
+    { id: 4, level: 1, type: "entry", topic: "Aporte de Capital", prompt: "Se inicia actividad con un aporte en efectivo de ${M1} y ${M2} en ${BANCO}. Registrá el asiento de inicio.", lines: [{ acc: "Caja", d: "M1", h: 0 }, { acc: "${BANCO}", d: "M2", h: 0 }, { acc: "Capital Social", d: 0, h: "TOT12" }], hint: "Debitá Caja y ${BANCO} por sus importes; acreditá Capital Social por la suma total.", explain: "Aumentan los activos Caja (${M1}) y ${BANCO} (${M2}), generando Capital Social (${TOT12}) en el Haber." },
+    { id: 5, level: 1, type: "mcq", topic: "Naturaleza de Cuentas", prompt: "¿Qué saldo habitual tiene la cuenta Proveedores?", options: ["Acreedor", "Deudor", "Nulo", "Variable diario"], ans: 0, near: 1, hint: "Proveedores es una cuenta de Pasivo.", explain: "Las cuentas de Pasivo aumentan por el Haber y tienen saldo habitual ACREEDOR." },
+    { id: 6, level: 1, type: "mcq", topic: "Resultados", prompt: "¿Cuál de las siguientes cuentas es un RESULTADO NEGATIVO?", options: ["Alquileres Perdidos", "Alquileres Ganados", "Alquileres a Pagar", "Obligaciones a Pagar"], ans: 0, near: 2, hint: "Buscá una pérdida o gasto devengado, no un pasivo ni una ganancia.", explain: "Alquileres Perdidos es Resultado Negativo; Alquileres a Pagar es Pasivo." },
+    { id: 7, level: 1, type: "entry", topic: "Depósito Bancario", prompt: "Se deposita en ${BANCO} efectivo de Caja por ${M1}.", lines: [{ acc: "${BANCO}", d: "M1", h: 0 }, { acc: "Caja", d: 0, h: "M1" }], hint: "Aumenta ${BANCO} (Debe) y disminuye Caja (Haber) por ${M1}.", explain: "Permuta patrimonial: entra dinero al banco y sale efectivo de caja por ${M1}." },
+    { id: 8, level: 1, type: "mcq", topic: "Partida Doble", prompt: "Si pagás en efectivo una deuda con un proveedor por ${M1}, ¿qué ocurre?", options: ["Baja el Activo (Caja) y baja el Pasivo (Proveedores)", "Sube el Activo y sube el Pasivo", "Sube el Resultado Positivo", "No hay variación patrimonial"], ans: 0, near: 1, hint: "Entregás efectivo (Caja disminuye) y cancelás deuda (Proveedores disminuye).", explain: "Disminuye Proveedores en el Debe y disminuye Caja en el Haber por ${M1}." },
+    { id: 9, level: 1, type: "mcq", topic: "Variaciones Patrimoniales", prompt: "Una operación permutativa es aquella que:", options: ["Modifica la composición del patrimonio sin alterar el PN", "Siempre genera ganancia o pérdida", "Solo afecta cuentas de resultado", "No usa partida doble"], ans: 0, near: 1, hint: "Permutar es cambiar un elemento por otro de igual valor neto.", explain: "Las operaciones permutativas no alteran el Patrimonio Neto." },
+    { id: 10, level: 1, type: "entry", topic: "Compra Muebles", prompt: "Se compran ${MUEBLES} por ${M1} abonando con cheque propio de ${BANCO}.", lines: [{ acc: "${MUEBLES}", d: "M1", h: 0 }, { acc: "${BANCO}", d: 0, h: "M1" }], hint: "Aumenta el bien de uso (${MUEBLES}) en el Debe y baja ${BANCO} en el Haber.", explain: "Se incorpora ${MUEBLES} al Activo por ${M1} y disminuye ${BANCO} por el mismo importe." },
+    { id: 11, level: 2, type: "entry", topic: "Compra en Cuenta Corriente", prompt: "Se compran Mercaderías por ${M1} en cuenta corriente (sin documentar).", lines: [{ acc: "Mercaderías", d: "M1", h: 0 }, { acc: "Proveedores", d: 0, h: "M1" }], hint: "Compra de mercaderías a plazo sin pagaré: Mercaderías al Debe, Proveedores al Haber.", explain: "Aumenta Mercaderías (Activo) y aumenta Proveedores (Pasivo) por ${M1}." },
+    { id: 12, level: 2, type: "entry", topic: "Compra Documentada", prompt: "Se compran Mercaderías por ${M2} firmando un pagaré a 30 días.", lines: [{ acc: "Mercaderías", d: "M2", h: 0 }, { acc: "Obligaciones a Pagar", d: 0, h: "M2" }], hint: "Cuando firmás un pagaré por compra, la deuda se refleja en Obligaciones a Pagar.", explain: "Aumenta Mercaderías por ${M2} en el Debe y Obligaciones a Pagar en el Haber." },
+    { id: 13, level: 2, type: "mcq", topic: "Créditos por Ventas", prompt: "Vendés mercaderías en cuenta corriente por ${M1}. ¿Qué cuenta de Activo debés debitar?", options: ["Deudores por Ventas", "Proveedores", "Obligaciones a Pagar", "Depreciación Acumulada Rodados"], ans: 0, near: 1, hint: "Es un derecho a cobrar en cuenta corriente comercial.", explain: "Deudores por Ventas registra los créditos en cuenta corriente por ventas." },
+    { id: 14, level: 2, type: "entry", topic: "Cobro con Cheque de Tercero", prompt: "Un cliente abona su deuda en cuenta corriente por ${M1} entregando un cheque de tercero.", lines: [{ acc: "Valores a Depositar", d: "M1", h: 0 }, { acc: "Deudores por Ventas", d: 0, h: "M1" }], hint: "Entra Valores a Depositar (Debe) y baja Deudores por Ventas (Haber).", explain: "Se canjea un crédito en cuenta corriente por un cheque listo para depositar por ${M1}." },
+    { id: 15, level: 2, type: "mcq", topic: "Devolución de Compras", prompt: "Devolvés mercaderías compradas en cuenta corriente por ${M3}. El efecto principal es:", options: ["Disminuye Mercaderías y disminuye Proveedores", "Aumenta Ventas y baja Caja", "Aumenta el Capital Social", "Aumenta Obligaciones a Pagar"], ans: 0, near: 1, hint: "Si devolvés mercadería que debías, baja tu stock y baja tu deuda con el proveedor.", explain: "Al devolver la compra, se reduce Mercaderías y se cancela parte de la deuda con Proveedores." },
+    { id: 16, level: 2, type: "entry", topic: "Venta al Contado", prompt: "Se venden mercaderías al contado en efectivo por ${M2}. (Registrá el ingreso por venta).", lines: [{ acc: "Caja", d: "M2", h: 0 }, { acc: "Ventas", d: 0, h: "M2" }], hint: "Entra efectivo a Caja (Debe) y se reconoce el ingreso en Ventas (Haber).", explain: "Aumenta Caja en el Debe y Ventas (Resultado Positivo) en el Haber por ${M2}." },
+    { id: 17, level: 2, type: "mcq", topic: "Pagaré Recibido", prompt: "Si un cliente te firma un pagaré por una venta a plazo, usás:", options: ["Documentos a Cobrar", "Obligaciones a Pagar", "Proveedores", "Sueldos y Jornales a Pagar"], ans: 0, near: 1, hint: "Es un documento a favor del ente (a cobrar).", explain: "Documentos a Cobrar es una cuenta de Activo que representa pagarés a cobrar." },
+    { id: 18, level: 2, type: "entry", topic: "Cancelación de Pagaré", prompt: "Se cancela un pagaré propio al vencimiento por ${M1} mediante transferencia de ${BANCO}.", lines: [{ acc: "Obligaciones a Pagar", d: "M1", h: 0 }, { acc: "${BANCO}", d: 0, h: "M1" }], hint: "Baja el pasivo Obligaciones a Pagar (Debe) y baja ${BANCO} (Haber).", explain: "Se extingue la obligación documentada por ${M1} con fondos de ${BANCO}." },
+    { id: 19, level: 2, type: "mcq", topic: "Medios de Pago", prompt: "Emitir un cheque de tu propia cuenta corriente para pagar un gasto genera:", options: ["Disminución de ${BANCO} en el Haber", "Aumento de Caja en el Debe", "Aumento de Deudores por Ventas", "Un Resultado Positivo"], ans: 0, near: 1, hint: "El cheque propio impacta sobre la cuenta bancaria.", explain: "Al emitir un cheque de ${BANCO}, disminuye el saldo bancario en el Haber." },
+    { id: 20, level: 2, type: "entry", topic: "Cobro en Efectivo de Crédito", prompt: "Se cobra en efectivo un pagaré a favor por ${M3}.", lines: [{ acc: "Caja", d: "M3", h: 0 }, { acc: "Documentos a Cobrar", d: 0, h: "M3" }], hint: "Entra efectivo a Caja (Debe) y baja Documentos a Cobrar (Haber).", explain: "Se transforma un pagaré a cobrar en efectivo en Caja por ${M3}." },
+    { id: 21, level: 3, type: "mcq", topic: "Devengamiento", prompt: "Según el principio de devengado, los ingresos y gastos se reconocen cuando:", options: ["Se producen los hechos que los generan, sin importar cuándo se cobren o paguen", "Únicamente cuando se cobran en efectivo", "Únicamente cuando se pagan con cheque", "Al finalizar el ejercicio fiscal sin importar la fecha"], ans: 0, near: 1, hint: "Lo relevante es el devengamiento económico en el período correspondiente.", explain: "El devengado imputa resultados al período en que ocurren los hechos generadores." },
+    { id: 22, level: 3, type: "entry", topic: "Alquiler Devengado a Pagar", prompt: "Al cierre del mes se devenga el alquiler del local por ${M3}, que se abonará el mes próximo.", lines: [{ acc: "Alquileres Perdidos", d: "M3", h: 0 }, { acc: "Alquileres a Pagar", d: 0, h: "M3" }], hint: "El gasto del mes va a Alquileres Perdidos (Debe) y la deuda pendiente a Alquileres a Pagar (Haber).", explain: "Se reconoce el gasto del mes (${M3}) y la deuda exigible a pagar." },
+    { id: 23, level: 3, type: "entry", topic: "Sueldos Devengados", prompt: "Se devengan los sueldos del mes por ${M2}, quedando pendientes de pago.", lines: [{ acc: "Sueldos y Jornales", d: "M2", h: 0 }, { acc: "Sueldos y Jornales a Pagar", d: 0, h: "M2" }], hint: "Resultado negativo Sueldos y Jornales en el Debe; pasivo Sueldos y Jornales a Pagar en el Haber.", explain: "Se imputa el costo laboral del período y se registra la obligación a pagar." },
+    { id: 24, level: 3, type: "mcq", topic: "Seguro Pagado por Adelantado", prompt: "Pagás hoy un seguro anual de ${M12} por adelantado. Hoy:", options: ["Es un Activo (Seguros Pagados por Adelantado)", "Es un Resultado Negativo total hoy", "Es un Pasivo", "Es un Resultado Positivo"], ans: 0, near: 1, hint: "Aún no transcurrió el tiempo de cobertura; tenés un servicio prepago.", explain: "Al abonarse por adelantado, constituye un Activo que se irá devengando mes a mes." },
+    { id: 25, level: 3, type: "entry", topic: "Devengamiento de Seguro", prompt: "Transcurrió un mes de cobertura del seguro pagado por adelantado. Devengá ${M3}.", lines: [{ acc: "Alquileres Perdidos", d: "M3", h: 0 }, { acc: "Seguros Pagados por Adelantado", d: 0, h: "M3" }], hint: "Disminuye Seguros Pagados por Adelantado en el Haber por ${M3}.", explain: "Se consume un mes de cobertura: baja Seguros Pagados por Adelantado y se reconoce el gasto del período." },
+    { id: 26, level: 3, type: "mcq", topic: "Cobro Anticipado", prompt: "Cobrás por adelantado 3 meses de alquiler de un local. Ese cobro anticipado al inicio es:", options: ["Un Pasivo (obligación de prestar el uso)", "Una ganancia ya devengada", "Un Resultado Negativo", "Un crédito a cobrar"], ans: 0, near: 1, hint: "Todavía no prestaste el servicio/uso durante esos meses.", explain: "Cobrar por adelantado genera una obligación (Pasivo) que se convierte en ganancia a medida que se devenga." },
+    { id: 27, level: 3, type: "entry", topic: "Devengamiento Alquiler Ganado", prompt: "Se devenga un mes de alquiler cobrado por adelantado por ${M3}.", lines: [{ acc: "Alquileres Cobrados por Adelantado", d: "M3", h: 0 }, { acc: "Alquileres Ganados", d: 0, h: "M3" }], hint: "Baja el pasivo Alquileres Cobrados por Adelantado (Debe) y sube Alquileres Ganados (Haber).", explain: "Al transcurrir el período, el cobro anticipado se devenga como ingreso (Alquileres Ganados)." },
+    { id: 28, level: 3, type: "entry", topic: "Intereses Ganados", prompt: "Se devengan intereses a favor del ente por ${M3} cobrados en efectivo.", lines: [{ acc: "Caja", d: "M3", h: 0 }, { acc: "Intereses Ganados", d: 0, h: "M3" }], hint: "Entra efectivo a Caja (Debe) y se reconoce Intereses Ganados (Haber).", explain: "El rendimiento financiero devengado a favor se registra como Resultado Positivo." },
+    { id: 29, level: 3, type: "mcq", topic: "Intereses Perdidos", prompt: "Los intereses por financiación de una compra a plazo constituyen:", options: ["Un Resultado Negativo (Intereses Perdidos)", "Un aumento de Mercaderías en todos los casos", "Un Patrimonio Neto", "Una cuenta regularizadora de pasivo"], ans: 0, near: 1, hint: "El costo financiero se segrega del valor de contado del bien cuando corresponde.", explain: "Los intereses a cargo del ente representan un costo financiero (Resultado Negativo)." },
+    { id: 30, level: 3, type: "entry", topic: "Pago de Sueldos Devengados", prompt: "Se abonan con transferencia de ${BANCO} los sueldos devengados por ${M2}.", lines: [{ acc: "Sueldos y Jornales a Pagar", d: "M2", h: 0 }, { acc: "${BANCO}", d: 0, h: "M2" }], hint: "Cancelás el pasivo Sueldos y Jornales a Pagar (Debe) con salida de ${BANCO} (Haber).", explain: "Se extingue la deuda salarial registrada previamente por ${M2}." },
+    { id: 31, level: 4, type: "entry", topic: "Depreciación de Rodados", prompt: "Registrá la depreciación anual de rodados por ${M2}.", lines: [{ acc: "Depreciación de Rodados", d: "M2", h: 0 }, { acc: "Depreciación Acumulada Rodados", d: 0, h: "M2" }], hint: "Gasto en Depreciación de Rodados (Debe) y regularizadora Depreciación Acumulada Rodados (Haber).", explain: "Se reconoce el desgaste del período y se acumula la depreciación regularizadora del activo." },
+    { id: 32, level: 4, type: "mcq", topic: "Regularizadora de Activo", prompt: "¿Qué naturaleza tiene Depreciación Acumulada Rodados?", options: ["Regularizadora de Activo (saldo acreedor)", "Activo con saldo deudor", "Resultado Positivo", "Pasivo exigible"], ans: 0, near: 1, hint: "Compensa/resta al valor de origen del bien de uso en el Activo.", explain: "Es una cuenta regularizadora de Activo: se acredita y tiene saldo habitual acreedor." },
+    { id: 33, level: 4, type: "mcq", topic: "Valor Residual", prompt: "Si un rodado costó ${M12} y tiene depreciación acumulada de ${M3}, su valor residual es:", options: ["${VR}", "${M12}", "${M3}", "${M12_PLUS_M3}"], ans: 0, near: 1, hint: "Valor residual = Valor de origen - Depreciación acumulada.", explain: "Valor residual = ${M12} - ${M3} = ${VR}." },
+    { id: 34, level: 4, type: "entry", topic: "Previsión para Incobrables", prompt: "Se constituye una previsión para deudores incobrables del ejercicio por ${M3}.", lines: [{ acc: "Quebranto por Deudores Incobrables", d: "M3", h: 0 }, { acc: "Previsión Deudores Incobrables", d: 0, h: "M3" }], hint: "Debitá Quebranto por Deudores Incobrables y acreditá Previsión Deudores Incobrables.", explain: "Se reconoce el quebranto estimado del período y se crea/ajusta la previsión regularizadora." },
+    { id: 35, level: 4, type: "mcq", topic: "Depuración de Deudores", prompt: "Cuando un cliente se atrasa y pasa a gestión ordinaria sin pasar a juicio, suele reclasificarse a:", options: ["Deudores Morosos", "Proveedores", "Capital Social", "Ventas"], ans: 0, near: 1, hint: "Es un crédito en mora de cobro.", explain: "La depuración de deudores separa Deudores Morosos y Deudores en Gestión Judicial según el estado del crédito." },
+    { id: 36, level: 4, type: "entry", topic: "Costo de Mercaderías Vendidas", prompt: "Registrá el CMV del período por ${M1} (baja de stock por venta).", lines: [{ acc: "Costo de Mercaderías Vendidas", d: "M1", h: 0 }, { acc: "Mercaderías", d: 0, h: "M1" }], hint: "Costo de Mercaderías Vendidas al Debe (RN) y Mercaderías al Haber (disminuye Activo).", explain: "Se imputa el costo de las unidades vendidas y se reduce el saldo de Mercaderías." },
+    { id: 37, level: 4, type: "mcq", topic: "Fórmula de CMV", prompt: "En inventario periódico, CMV es igual a:", options: ["Existencia Inicial + Compras Netas - Existencia Final", "Ventas - Existencia Final", "Existencia Final - Compras", "Capital + Ventas"], ans: 0, near: 1, hint: "Lo disponible para vender menos lo que quedó sin vender al cierre.", explain: "CMV = Existencia Inicial + Compras Netas - Existencia Final." },
+    { id: 38, level: 4, type: "mcq", topic: "PEPS vs UEPS", prompt: "En un contexto de precios en alza (inflación), ¿qué método arroja un CMV mayor?", options: ["UEPS (LIFO)", "PEPS (FIFO)", "Ambos dan exactamente igual siempre", "Depende del Capital Social"], ans: 0, near: 1, hint: "UEPS toma primero las últimas compras (más recientes y caras).", explain: "Con precios crecientes, UEPS toma los costos más recientes (mayores), generando mayor CMV y menor ganancia." },
+    { id: 39, level: 4, type: "mcq", topic: "Gastos Bancarios", prompt: "El banco debita comisiones y mantenimiento por ${M3}. ¿Cómo impacta en libros?", options: ["Gastos Bancarios al Debe y ${BANCO} al Haber", "${BANCO} al Debe y Gastos Bancarios al Haber", "Caja al Haber y Ventas al Debe", "No se contabiliza"], ans: 0, near: 1, hint: "Es un gasto para el ente y reduce el saldo en la cuenta bancaria.", explain: "Se registra Gastos Bancarios (Resultado Negativo) en el Debe y baja ${BANCO} en el Haber." },
+    { id: 40, level: 4, type: "mcq", topic: "Asientos de Cierre", prompt: "Al cierre del ejercicio, las cuentas de Resultado (RN y RP) se refunden para:", options: ["Determinar el resultado del ejercicio y dejarlas en cero para el nuevo período", "Convertirse en cuentas de Activo", "Sumarse a Deudores por Ventas", "Evitar hacer el balance"], ans: 0, near: 1, hint: "Las cuentas de resultado son acumulativas del ejercicio y se cancelan al cierre.", explain: "La refundición de cuentas de resultado permite determinar la ganancia o pérdida neta del ejercicio." },
+    { id: 41, level: 5, integrador: true, type: "mcq", topic: "Asiento Compuesto", prompt: "Vendés mercaderías por ${M12}: cobrás ${M3} en efectivo y el saldo queda en cuenta corriente. ¿Qué cuentas intervienen?", options: ["Caja (Debe), Deudores por Ventas (Debe) y Ventas (Haber)", "Caja (Haber), Ventas (Debe) y Proveedores (Haber)", "Mercaderías (Haber) y Capital Social (Debe)", "Solo Deudores por Ventas y Caja"], ans: 0, near: 1, hint: "Hay dos débitos (efectivo + crédito comercial) y un crédito (Ventas).", explain: "Se debita Caja (${M3}) y Deudores por Ventas (${M12_MINUS_M3}), acreditando Ventas (${M12})." },
+    { id: 42, level: 5, integrador: true, type: "mcq", topic: "Conciliación Bancaria", prompt: "Un cheque emitido por la empresa aún no fue presentado al cobro por el beneficiario. En la conciliación:", options: ["Se resta del saldo del extracto bancario", "Se suma al saldo del extracto bancario", "Se resta del saldo contable en libros", "Se ignora"], ans: 0, near: 2, hint: "El banco todavía no lo debitó de tu extracto; cuando lo cobre, bajará el saldo bancario.", explain: "Los cheques pendientes de cobro restan al saldo del extracto bancario." },
+    { id: 43, level: 5, integrador: true, type: "mcq", topic: "Depósito en Tránsito", prompt: "Un depósito realizado al cierre aún no figura acreditado en el resumen bancario. ¿Dónde ajusta?", options: ["Suma al saldo del extracto bancario", "Resta al saldo contable", "Suma al saldo contable", "Es una pérdida"], ans: 0, near: 2, hint: "Vos ya lo registraste en libros; falta que el banco lo acredite en el extracto.", explain: "Los depósitos en tránsito suman al saldo del extracto bancario." },
+    { id: 44, level: 5, integrador: true, type: "mcq", topic: "Pre-Balance", prompt: "En la Hoja de Pre-Balance, ¿qué igualdad debe cumplirse siempre si los pases están bien hechos?", options: ["Sumas Debe = Sumas Haber y Saldo Deudor = Saldo Acreedor", "Solo Sumas Debe = Saldo Acreedor", "Activo = Ventas siempre", "Deudores = Proveedores"], ans: 0, near: 1, hint: "La partida doble se conserva tanto en sumas como en saldos.", explain: "Tanto las columnas de Sumas como las de Saldos deben igualar." },
+    { id: 45, level: 5, integrador: true, type: "mcq", topic: "Resultado Bruto", prompt: "Si Ventas netas son ${M12} y el CMV es ${M3}, ¿cuál es la Utilidad Bruta?", options: ["${GB}", "${M12}", "${M3}", "${M12_PLUS_M3}"], ans: 0, near: 1, hint: "Utilidad Bruta = Ventas Netas - CMV.", explain: "Utilidad Bruta = ${M12} - ${M3} = ${GB}." },
+    { id: 46, level: 5, integrador: true, type: "mcq", topic: "Ajuste por Devengamiento", prompt: "Pagaste ${M12} por 4 meses de alquiler adelantado el 1/10. Al 31/10 (1 mes transcurrido), ¿cuánto queda como Activo/Prepago?", options: ["${M9}", "${M12}", "${M3}", "0"], ans: 0, near: 2, hint: "Quedan 3 meses por devengar de los 4 meses pagados.", explain: "Se devengó 1 mes (${M3}) y quedan 3 meses (${M9}) sin devengar." },
+    { id: 47, level: 5, integrador: true, type: "mcq", topic: "Acreditación Bancaria", prompt: "Si el banco cobró un documento a tu favor y no lo habías registrado en libros, el ajuste corresponde a:", options: ["Contabilidad (Libros): debitar Banco y acreditar ingreso/crédito", "Extracto bancario: sumar en el resumen", "No requiere asiento contable", "Acreditar Caja"], ans: 0, near: 1, hint: "Es una operación conocida por el banco pero aún no asentada en tu contabilidad.", explain: "Las acreditaciones bancarias no contabilizadas requieren asiento de ajuste en los libros." },
+    { id: 48, level: 5, integrador: true, type: "mcq", topic: "Ciclo Contable", prompt: "¿Cuál es el orden secuencial habitual del proceso contable?", options: ["Comprobantes -> Libro Diario -> Mayorización -> Pre-Balance -> Balance Final", "Estados Contables -> Libro Diario -> Comprobantes", "Libro Mayor -> Comprobantes -> Libro Diario", "Pre-Balance -> Comprobantes -> Libro Diario"], ans: 0, near: 1, hint: "Primero respalda el comprobante, luego se asienta en Diario, se mayoriza, se arma el Pre-Balance y el Balance Final.", explain: "El flujo clásico parte del comprobante, pasa por Diario y Mayorización, arma el Pre-Balance y emite el Balance Final." },
+    { id: 49, level: 5, integrador: true, type: "mcq", topic: "Variación Modificativa", prompt: "Cobrar intereses ganados en efectivo por ${M3} es una variación:", options: ["Modificativa (aumenta el Patrimonio Neto vía Resultado Positivo)", "Permutativa neutra", "Disminutiva del Patrimonio Neto", "Solo de pasivo"], ans: 0, near: 1, hint: "Aparece una cuenta de Resultado Positivo que incrementa el PN.", explain: "Al generar un Resultado Positivo, aumenta el Patrimonio Neto: es modificativa." },
+    { id: 50, level: 5, integrador: true, type: "mcq", topic: "Balance Final", prompt: "Si al cierre un ente tiene Activo de ${A}, Pasivo de ${P}, y un Resultado del Ejercicio positivo de ${RES}, ¿qué indica?", options: ["Que la gestión del período generó ganancia neta", "Que el ente quebró", "Que hay un error en el Mayor", "Que el Capital es cero"], ans: 0, near: 1, hint: "Un resultado neto positivo significa que los ingresos/ganancias superaron a los gastos/pérdidas.", explain: "Un resultado del ejercicio positivo refleja ganancia neta en el período analizado." }
+  ];
+
+  const DEFAULT_STATE = {
+    theme: "dark",
+    points: 0,
+    streak: 0,
+    selectedLevel: 1,
+    currentChallengeId: 1,
+    reviewNearMode: false,
+    challenges: {},
+    medals: {},
+    seeds: {},
+    accounts: structuredClone(DEFAULT_ACCOUNTS),
+    events: structuredClone(DEFAULT_EVENTS),
+    journalEntries: [
+      {
+        id: 1,
+        date: "2026-11-01",
+        concept: "Aporte inicial de socios",
+        lines: [
+          { acc: "Caja", d: 80000, h: 0 },
+          { acc: "Banco Nación c/c", d: 120000, h: 0 },
+          { acc: "Capital Social", d: 0, h: 200000 }
+        ]
+      }
+    ]
+  };
+
+  let state = loadState();
+  let selectedOptionIndex = null;
+  let builderLines = [
+    { acc: "Mercaderías", d: 0, h: 0 },
+    { acc: "Proveedores", d: 0, h: 0 }
+  ];
+  let editingEventId = null;
+  let eventFormLines = [
+    { acc: "Deudores Morosos", dRatio: 1, hRatio: 0 },
+    { acc: "Deudores por Ventas", dRatio: 0, hRatio: 1 }
+  ];
+  let exam = { active: false, levelId: 1, queue: [], index: 0, correct: 0, secondsLeft: 300, timerId: null };
+  let kardexRows = [
+    { type: "EI", qty: 20, cost: 100 },
+    { type: "C", qty: 30, cost: 120 },
+    { type: "V", qty: 25, cost: 0 },
+    { type: "C", qty: 20, cost: 140 },
+    { type: "V", qty: 15, cost: 0 }
+  ];
+  let bankItems = [
+    { desc: "Cheque N° 402 pendiente", target: "stmt", delta: -18000 },
+    { desc: "Depósito 48hs en tránsito", target: "stmt", delta: 10000 },
+    { desc: "Comisión mantenimiento cuenta", target: "book", delta: -4000 },
+    { desc: "Cobranza acreditada por banco", target: "book", delta: 11000 }
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        challenges: parsed.challenges || {},
+        medals: parsed.medals || {},
+        seeds: parsed.seeds || {},
+        accounts: Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : structuredClone(DEFAULT_ACCOUNTS),
+        events: Array.isArray(parsed.events) && parsed.events.length ? parsed.events : structuredClone(DEFAULT_EVENTS),
+        journalEntries: Array.isArray(parsed.journalEntries) ? parsed.journalEntries : structuredClone(DEFAULT_STATE.journalEntries)
+      };
+    } catch {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function fmtMoney(n) {
+    const val = Number(n) || 0;
+    return val.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function randInt(min, max, step = 1) {
+    const steps = Math.floor((max - min) / step);
+    return min + Math.floor(Math.random() * (steps + 1)) * step;
+  }
+
+  function generateSeed(id) {
+    const m1 = randInt(10000, 60000, 5000);
+    const m2 = randInt(15000, 80000, 5000);
+    const m3 = randInt(4000, 20000, 1000);
+    const m9 = m3 * 3;
+    const m12 = m3 * 4;
+    const a = randInt(120000, 350000, 10000);
+    const p = randInt(40000, Math.min(90000, a - 20000), 5000);
+    const pn = a - p;
+    const res = randInt(15000, 75000, 5000);
+    const banks = ["Banco Nación c/c", "Banco Provincia c/c", "Banco Galicia c/c"];
+    const muebles = ["Muebles y Útiles", "Rodados"];
+    return {
+      M1: m1, M2: m2, M3: m3, M9: m9, M12: m12, TOT12: m1 + m2,
+      A: a, P: p, PN: pn, RES: res,
+      A_PLUS_P: a + p, P_MINUS_A: p - a,
+      M12_PLUS_M3: m12 + m3, M12_MINUS_M3: m12 - m3,
+      VR: Math.max(5000, m12 - m3), GB: Math.max(5000, m12 - m3),
+      BANCO: banks[(id + randInt(0, 2)) % banks.length],
+      MUEBLES: muebles[id % muebles.length]
+    };
+  }
+
+  function getSeed(id) {
+    if (!state.seeds[id]) {
+      state.seeds[id] = generateSeed(id);
+      saveState();
+    }
+    return state.seeds[id];
+  }
+
+  function interpolate(str, seed) {
+    return String(str).replace(/\$\{([A-Z0-9_]+)\}/g, (_, key) => {
+      if (!(key in seed)) return key;
+      const val = seed[key];
+      return typeof val === "number" ? fmtMoney(val) : String(val);
+    });
+  }
+
+  function resolveValue(expr, seed) {
+    if (typeof expr === "number") return expr;
+    if (typeof expr === "string" && expr in seed) return Number(seed[expr]) || 0;
+    return Number(expr) || 0;
+  }
+
+  function normalizeAccName(name) {
+    return String(name || "")
+      .trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function accountsMatch(got, expected) {
+    const g = normalizeAccName(got);
+    const e = normalizeAccName(expected);
+    if (!g || !e) return false;
+    if (g === e) return true;
+    const bankKeywords = ["banco nacion", "banco provincia", "banco galicia", "banco"];
+    if (bankKeywords.some(k => e.includes(k)) && g.startsWith("banco")) {
+      const eNoCc = e.replace(/\bc\/c\b/g, "").trim();
+      const gNoCc = g.replace(/\bc\/c\b/g, "").trim();
+      return g === eNoCc || gNoCc === eNoCc;
+    }
+    return false;
+  }
+
+  function getChallengeById(id) {
+    return CHALLENGE_TEMPLATES.find(c => c.id === id) || CHALLENGE_TEMPLATES[0];
+  }
+
+  function isLevelUnlocked(levelId) {
+    if (levelId === 1) return true;
+    const prev = CHALLENGE_TEMPLATES.filter(c => c.level === levelId - 1);
+    const solved = prev.filter(c => state.challenges[c.id]?.status === "solved").length;
+    return solved >= 6 || Boolean(state.medals[levelId - 1]?.passed);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Modo Claro" : "Modo Oscuro";
+  }
+
+  function renderHeaderStats() {
+    const solvedCount = Object.values(state.challenges).filter(c => c.status === "solved").length;
+    const nearCount = Object.values(state.challenges).filter(c => c.status === "near").length;
+    document.getElementById("stat-points").textContent = state.points;
+    document.getElementById("stat-streak").textContent = state.streak;
+    document.getElementById("stat-solved").textContent = `${solvedCount}/50`;
+    document.getElementById("stat-near").textContent = nearCount;
+    document.getElementById("near-count-btn").textContent = nearCount;
+  }
+
+  function renderLevels() {
+    const strip = document.getElementById("level-strip");
+    strip.innerHTML = "";
+    LEVELS.forEach(lvl => {
+      const unlocked = isLevelUnlocked(lvl.id);
+      const list = CHALLENGE_TEMPLATES.filter(c => c.level === lvl.id);
+      const solved = list.filter(c => state.challenges[c.id]?.status === "solved").length;
+      const pct = Math.round((solved / list.length) * 100);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `level-card ${state.selectedLevel === lvl.id ? "selected" : ""} ${!unlocked ? "locked" : ""}`;
+      btn.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+          <strong>${lvl.name}</strong>
+          <span>${unlocked ? "🔓" : "🔒"}</span>
+        </div>
+        <span class="muted" style="font-size:0.75rem;">${solved}/${list.length} resueltos</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      `;
+      btn.addEventListener("click", () => {
+        if (!unlocked) {
+          showToast(`Completá al menos 6 desafíos o el examen del Nivel ${lvl.id - 1} para desbloquear.`);
+          return;
+        }
+        state.selectedLevel = lvl.id;
+        state.reviewNearMode = false;
+        const first = CHALLENGE_TEMPLATES.find(c => c.level === lvl.id);
+        if (first) state.currentChallengeId = first.id;
+        selectedOptionIndex = null;
+        saveState();
+        renderAllGame();
+      });
+      strip.appendChild(btn);
+    });
+
+    const cur = LEVELS.find(l => l.id === state.selectedLevel) || LEVELS[0];
+    document.getElementById("level-heading").textContent = cur.name;
+    document.getElementById("level-desc").textContent = cur.desc;
+  }
+
+  function renderChallengeSelector() {
+    const box = document.getElementById("challenge-selector");
+    box.innerHTML = "";
+    const list = state.reviewNearMode
+      ? CHALLENGE_TEMPLATES.filter(c => state.challenges[c.id]?.status === "near")
+      : CHALLENGE_TEMPLATES.filter(c => c.level === state.selectedLevel);
+
+    if (!list.length) {
+      box.innerHTML = `<span class="muted">No hay desafíos pendientes en esta vista.</span>`;
+      return;
+    }
+
+    list.forEach(ch => {
+      const st = state.challenges[ch.id]?.status || "";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `ch-dot ${st} ${state.currentChallengeId === ch.id ? "current" : ""}`;
+      btn.textContent = ch.id;
+      btn.title = `Desafío #${ch.id} — ${ch.topic}`;
+      btn.addEventListener("click", () => {
+        state.currentChallengeId = ch.id;
+        selectedOptionIndex = null;
+        document.getElementById("ch-feedback").className = "feedback-box";
+        saveState();
+        renderChallenge();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderChallenge() {
+    renderChallengeSelector();
+    const ch = getChallengeById(state.currentChallengeId);
+    const seed = getSeed(ch.id);
+    const st = state.challenges[ch.id]?.status;
+
+    document.getElementById("ch-badge").textContent = `Desafío #${ch.id} · ${ch.topic}`;
+    document.getElementById("ch-integrador").style.display = ch.integrador ? "inline-block" : "none";
+    document.getElementById("ch-status-label").textContent = st === "solved" ? "✓ Resuelto" : st === "near" ? "⚡ ¡Casi!" : "Pendiente";
+    document.getElementById("ch-statement").innerHTML = `<strong>Consigna:</strong> ${interpolate(ch.prompt, seed)}`;
+
+    const area = document.getElementById("ch-interactive-area");
+    if (ch.type === "mcq") {
+      const letters = ["A", "B", "C", "D"];
+      area.innerHTML = `<div class="option-list" role="radiogroup" aria-label="Opciones de respuesta">
+        ${ch.options.map((opt, idx) => `
+          <button type="button" class="option-btn ${selectedOptionIndex === idx ? "selected" : ""}" data-opt="${idx}">
+            <span class="key-badge">${letters[idx]}</span>
+            <span>${interpolate(opt, seed)}</span>
+          </button>
+        `).join("")}
+      </div>`;
+      area.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedOptionIndex = Number(btn.dataset.opt);
+          renderChallenge();
+        });
+      });
+    } else {
+      const rowsHtml = ch.lines.map((ln, idx) => {
+        const expectedAcc = interpolate(ln.acc, seed);
+        return `<tr data-ch-row="${idx}">
+          <td>
+            <div class="acc-edit-wrap">
+              <select class="ch-acc-select" aria-label="Seleccionar cuenta base">
+                <option value="">-- Elegí o escribí abajo --</option>
+                ${state.accounts.map(a => `<option value="${a.name}">${a.name}</option>`).join("")}
+              </select>
+              <input type="text" class="ch-acc-custom acc-custom-input" placeholder="Cuenta (${expectedAcc})">
+            </div>
+          </td>
+          <td><input type="number" step="0.01" class="ch-debe-input" placeholder="0.00"></td>
+          <td><input type="number" step="0.01" class="ch-haber-input" placeholder="0.00"></td>
+        </tr>`;
+      }).join("");
+
+      area.innerHTML = `
+        <div class="journal-builder">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:52%;">Cuenta (elegí o escribí)</th>
+                <th class="num" style="width:24%;">Debe ($)</th>
+                <th class="num" style="width:24%;">Haber ($)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+
+      area.querySelectorAll("tbody tr").forEach(tr => {
+        const sel = tr.querySelector(".ch-acc-select");
+        const inp = tr.querySelector(".ch-acc-custom");
+        sel.addEventListener("change", () => { if (sel.value) inp.value = sel.value; });
+        inp.addEventListener("input", () => {
+          const match = [...sel.options].find(o => normalizeAccName(o.value) === normalizeAccName(inp.value));
+          sel.value = match ? match.value : "";
+        });
+      });
+    }
+  }
+
+  function renderMedals() {
+    const wrap = document.getElementById("medals-list");
+    wrap.innerHTML = LEVELS.map(lvl => {
+      const m = state.medals[lvl.id];
+      const badge = m?.passed
+        ? `<span class="tag" style="color:var(--ok); border-color:rgba(34,197,94,0.4);">🏅 Aprobado (${m.score}%)</span>`
+        : `<span class="muted">${m ? `Último: ${m.score}%` : "Sin rendir"}</span>`;
+      return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+        <span style="font-size:0.88rem; font-weight:600;">${lvl.name}</span>
+        ${badge}
+      </div>`;
+    }).join("");
+  }
+
+  function setFeedback(kind, title, detail) {
+    const box = document.getElementById("ch-feedback");
+    box.className = `feedback-box show ${kind}`;
+    box.innerHTML = `<strong>${title}</strong><div style="margin-top:4px;">${detail}</div>`;
+  }
+
+  function checkCurrentChallenge() {
+    const ch = getChallengeById(state.currentChallengeId);
+    const seed = getSeed(ch.id);
+    const prev = state.challenges[ch.id] || { status: null, attempts: 0 };
+    prev.attempts += 1;
+
+    let outcome = "wrong";
+    let msg = interpolate(ch.explain, seed);
+
+    if (ch.type === "mcq") {
+      if (selectedOptionIndex === null) {
+        showToast("Seleccioná una opción antes de verificar.");
+        return;
+      }
+      if (selectedOptionIndex === ch.ans) outcome = "solved";
+      else if (selectedOptionIndex === ch.near) {
+        outcome = "near";
+        msg = `Estuviste cerca de la lógica, pero confundiste el enfoque. ${msg}`;
+      }
+    } else {
+      const rowEls = [...document.querySelectorAll("#ch-interactive-area tbody tr")];
+      let exactMatches = 0;
+      let totalDebe = 0;
+      let totalHaber = 0;
+
+      rowEls.forEach((tr, idx) => {
+        const exp = ch.lines[idx];
+        const expAcc = interpolate(exp.acc, seed);
+        const expD = resolveValue(exp.d, seed);
+        const expH = resolveValue(exp.h, seed);
+        const gotAcc = tr.querySelector(".ch-acc-custom").value.trim() || tr.querySelector(".ch-acc-select").value.trim();
+        const gotD = Number(tr.querySelector(".ch-debe-input").value) || 0;
+        const gotH = Number(tr.querySelector(".ch-haber-input").value) || 0;
+        totalDebe += gotD;
+        totalHaber += gotH;
+        if (accountsMatch(gotAcc, expAcc) && Math.abs(gotD - expD) < 0.01 && Math.abs(gotH - expH) < 0.01) {
+          exactMatches += 1;
+        }
+      });
+
+      const refText = ch.lines.map(l => `${interpolate(l.acc, seed)} [D: ${fmtMoney(resolveValue(l.d, seed))} / H: ${fmtMoney(resolveValue(l.h, seed))}]`).join(" · ");
+      if (exactMatches === ch.lines.length && Math.abs(totalDebe - totalHaber) < 0.01) {
+        outcome = "solved";
+      } else if (exactMatches >= 1 || Math.abs(totalDebe - totalHaber) < 0.01) {
+        outcome = "near";
+        msg = `¡Casi! Referencia: ${refText}. ${msg}`;
+      } else {
+        msg = `Referencia esperada: ${refText}. ${msg}`;
+      }
+    }
+
+    if (outcome === "solved") {
+      if (prev.status !== "solved") {
+        const pts = ch.integrador ? 35 : 20;
+        state.points += pts;
+        state.streak += 1;
+        showToast(`¡Correcto! +${pts} puntos`);
+      }
+      prev.status = "solved";
+      setFeedback("ok", "¡Excelente! Respuesta correcta", msg);
+      setAbigailMessage(`<strong>¡Muy bien!</strong> ${msg}`, "happy", true);
+    } else if (outcome === "near") {
+      if (prev.status !== "solved") {
+        if (prev.status !== "near") state.points += 8;
+        state.streak = 0;
+        prev.status = "near";
+      }
+      setFeedback("near", "⚡ ¡Casi! Revisá el matiz", msg);
+      setAbigailMessage(`<strong>¡Casi!</strong> ${msg}`, "near", true);
+    } else {
+      state.streak = 0;
+      if (prev.status !== "solved") prev.status = "wrong";
+      setFeedback("err", "Aún no coincide", msg);
+      setAbigailMessage(`<strong>Revisemos juntos:</strong> ${msg}`, "wrong", true);
+    }
+
+    state.challenges[ch.id] = prev;
+    if (exam.active) {
+      if (outcome === "solved") exam.correct += 1;
+      document.getElementById("exam-score").textContent = `${exam.correct}/${exam.queue.length}`;
+      advanceExam();
+    }
+    saveState();
+    renderAllGame();
+    window.ContaMasterCloud?.syncProgressSnapshot?.({ temaActual: ch.topic, ultimoResultado: outcome, desafioId: ch.id });
+  }
+
+  function sendChallengeToLab() {
+    const ch = getChallengeById(state.currentChallengeId);
+    const seed = getSeed(ch.id);
+    if (ch.type === "entry") {
+      const rowEls = [...document.querySelectorAll("#ch-interactive-area tbody tr")];
+      builderLines = ch.lines.map((l, idx) => {
+        const tr = rowEls[idx];
+        return {
+          acc: tr?.querySelector(".ch-acc-custom")?.value.trim() || tr?.querySelector(".ch-acc-select")?.value.trim() || interpolate(l.acc, seed),
+          d: Number(tr?.querySelector(".ch-debe-input")?.value) || resolveValue(l.d, seed),
+          h: Number(tr?.querySelector(".ch-haber-input")?.value) || resolveValue(l.h, seed)
+        };
+      });
+      document.getElementById("lab-concept").value = interpolate(ch.prompt, seed);
+    } else {
+      builderLines = [{ acc: "Caja", d: seed.M1, h: 0 }, { acc: "Ventas", d: 0, h: seed.M1 }];
+      document.getElementById("lab-concept").value = `Simulación basada en Desafío #${ch.id}`;
+    }
+    switchTab("lab");
+    renderBuilder();
+    showToast("Asiento cargado en el Libro Diario.");
+  }
+
+  function startExam() {
+    if (exam.active) return;
+    const queue = CHALLENGE_TEMPLATES.filter(c => c.level === state.selectedLevel).map(c => c.id);
+    exam = {
+      active: true,
+      levelId: state.selectedLevel,
+      queue,
+      index: 0,
+      correct: 0,
+      secondsLeft: 300,
+      timerId: setInterval(() => {
+        exam.secondsLeft -= 1;
+        updateExamTimerDisplay();
+        if (exam.secondsLeft <= 0) finishExam();
+      }, 1000)
+    };
+    state.currentChallengeId = queue[0];
+    selectedOptionIndex = null;
+    document.getElementById("exam-banner").style.display = "flex";
+    document.getElementById("exam-score").textContent = `0/${queue.length}`;
+    updateExamTimerDisplay();
+    renderChallenge();
+    showToast("Examen iniciado: tenés 5 minutos para los 10 desafíos.");
+  }
+
+  function updateExamTimerDisplay() {
+    const m = String(Math.floor(exam.secondsLeft / 60)).padStart(2, "0");
+    const s = String(exam.secondsLeft % 60).padStart(2, "0");
+    document.getElementById("exam-timer").textContent = `${m}:${s}`;
+  }
+
+  function advanceExam() {
+    exam.index += 1;
+    if (exam.index >= exam.queue.length) { finishExam(); return; }
+    state.currentChallengeId = exam.queue[exam.index];
+    selectedOptionIndex = null;
+    renderChallenge();
+  }
+
+  function finishExam() {
+    if (!exam.active) return;
+    clearInterval(exam.timerId);
+    const pct = Math.round((exam.correct / exam.queue.length) * 100);
+    const passed = pct >= 70;
+    state.medals[exam.levelId] = { score: pct, passed };
+    if (passed) state.points += 50;
+    saveState();
+    exam.active = false;
+    document.getElementById("exam-banner").style.display = "none";
+    renderAllGame();
+    window.ContaMasterCloud?.syncProgressSnapshot?.({ examenNivel: exam.levelId, puntajeExamen: pct, aprobado: passed });
+    showToast(passed ? `¡Examen aprobado con ${pct}%! Medalla ganada (+50 pts).` : `Examen finalizado con ${pct}%. Necesitás 70% para aprobar.`);
+  }
+
+  function setAbigailMessage(html, mood = "idle", openBubble = true) {
+    const dock = document.getElementById("abigail-dock");
+    const bubble = document.getElementById("assistant-msg");
+    const textEl = document.getElementById("abigail-bubble-text");
+    const statusEl = document.getElementById("abigail-status-label");
+    const mouthEl = document.getElementById("abigail-mouth");
+    if (!dock || !bubble || !textEl) return;
+    textEl.innerHTML = html;
+    dock.classList.remove("mood-idle", "mood-happy", "mood-near", "mood-wrong");
+    dock.classList.add(`mood-${mood}`);
+    if (mouthEl) {
+      if (mood === "happy") mouthEl.setAttribute("d", "M28 34 Q32 39.5 36 34");
+      else if (mood === "near" || mood === "wrong") mouthEl.setAttribute("d", "M29 35.5 Q32 34 35 35.5");
+      else mouthEl.setAttribute("d", "M28.5 34.5 Q32 38 35.5 34.5");
+    }
+    if (statusEl) {
+      statusEl.textContent = mood === "happy" ? "Abigail · ¡Bien hecho!" : mood === "near" ? "Abigail · ¡Casi!" : mood === "wrong" ? "Abigail · Revisemos" : "Abigail · Asistente";
+    }
+    if (openBubble) {
+      bubble.classList.add("open");
+      bubble.style.setProperty("display", "block", "important");
+    }
+  }
+
+  function inferAccountType(accName) {
+    const found = state.accounts.find(a => accountsMatch(accName, a.name));
+    if (found) return found.type;
+    const n = normalizeAccName(accName);
+    if (!n) return "Editable";
+    if (n.startsWith("banco")) return "Activo";
+    if (n.includes("depreciacion acumulada") || n.includes("prevision")) return "Regularizadora de Activo";
+    if (n.includes("a pagar") || n.includes("proveedor") || n.includes("obligacion") || (n.includes("adelantado") && n.includes("cobrado"))) return "Pasivo";
+    if (n.includes("perdido") || n.includes("quebranto") || n.includes("gasto") || n.includes("cmv") || n.includes("costo")) return "Resultado Negativo";
+    if (n.includes("ganado") || n.includes("venta")) return "Resultado Positivo";
+    if (n.includes("capital") || n.includes("resultado")) return "Patrimonio Neto";
+    return "Activo";
+  }
+
+  function renderBuilder() {
+    const tbody = document.getElementById("builder-rows");
+    tbody.innerHTML = "";
+    if (!document.getElementById("lab-date").value) {
+      document.getElementById("lab-date").value = new Date().toISOString().slice(0, 10);
+    }
+
+    builderLines.forEach((line, idx) => {
+      const accType = inferAccountType(line.acc);
+      const matchedSelect = state.accounts.find(a => normalizeAccName(a.name) === normalizeAccName(line.acc))?.name || "";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <div class="stacked-edit-group">
+            <select class="b-acc-sel" aria-label="Elegir cuenta del plan">
+              <option value="">-- Cuenta personalizada --</option>
+              ${state.accounts.map(a => `<option value="${a.name}" ${a.name === matchedSelect ? "selected" : ""}>${a.name}</option>`).join("")}
+            </select>
+            <input type="text" class="b-acc-txt" value="${line.acc}" placeholder="Nombre de la cuenta">
+          </div>
+        </td>
+        <td><span class="tag b-type-label">${accType}</span></td>
+        <td><input type="number" step="0.01" class="b-d" value="${line.d || ""}" placeholder="0.00"></td>
+        <td><input type="number" step="0.01" class="b-h" value="${line.h || ""}" placeholder="0.00"></td>
+        <td><button type="button" class="b-del" title="Quitar línea" ${builderLines.length <= 2 ? "disabled" : ""}>✕</button></td>
+      `;
+
+      const selEl = tr.querySelector(".b-acc-sel");
+      const txtEl = tr.querySelector(".b-acc-txt");
+      const typeEl = tr.querySelector(".b-type-label");
+
+      selEl.addEventListener("change", e => {
+        if (e.target.value) {
+          builderLines[idx].acc = e.target.value;
+          txtEl.value = e.target.value;
+          typeEl.textContent = inferAccountType(e.target.value);
+          analyzeBuilderLinesRealTime();
+        }
+      });
+      txtEl.addEventListener("input", e => {
+        builderLines[idx].acc = e.target.value;
+        typeEl.textContent = inferAccountType(e.target.value);
+        const optMatch = [...selEl.options].find(o => normalizeAccName(o.value) === normalizeAccName(e.target.value));
+        selEl.value = optMatch ? optMatch.value : "";
+        analyzeBuilderLinesRealTime();
+      });
+      tr.querySelector(".b-d").addEventListener("input", e => {
+        builderLines[idx].d = Number(e.target.value) || 0;
+        updateBuilderBalanceOnly();
+      });
+      tr.querySelector(".b-h").addEventListener("input", e => {
+        builderLines[idx].h = Number(e.target.value) || 0;
+        updateBuilderBalanceOnly();
+      });
+      tr.querySelector(".b-del").addEventListener("click", () => {
+        if (builderLines.length > 2) {
+          builderLines.splice(idx, 1);
+          renderBuilder();
+        }
+      });
+      tbody.appendChild(tr);
+    });
+
+    updateBuilderBalanceOnly();
+  }
+
+  function analyzeBuilderLinesRealTime() {
+    const listEl = document.getElementById("abigail-live-audit-list");
+    if (!listEl) return;
+
+    const nonEmpty = builderLines.filter(l => String(l.acc || "").trim() !== "" || (Number(l.d) || 0) > 0 || (Number(l.h) || 0) > 0);
+    if (!nonEmpty.length) {
+      listEl.innerHTML = `<span class="muted">Empezá a cargar cuentas e importes en el Debe o en el Haber para que Abigail revise línea por línea.</span>`;
+      return;
+    }
+
+    const totD = nonEmpty.reduce((s, l) => s + (Number(l.d) || 0), 0);
+    const totH = nonEmpty.reduce((s, l) => s + (Number(l.h) || 0), 0);
+    const diff = Math.abs(totD - totH);
+
+    const notes = [];
+    nonEmpty.forEach((ln, idx) => {
+      const name = String(ln.acc || "").trim();
+      const d = Number(ln.d) || 0;
+      const h = Number(ln.h) || 0;
+      const accInfo = state.accounts.find(a => accountsMatch(name, a.name));
+      const inferredType = accInfo ? accInfo.type : inferAccountType(name);
+      const habitualSide = accInfo ? accInfo.inc : (["Pasivo", "Patrimonio Neto", "Regularizadora de Activo", "Resultado Positivo"].includes(inferredType) ? "Haber" : "Debe");
+
+      if (!name) {
+        notes.push(`<li>⚠️ <strong>Línea ${idx + 1}:</strong> Tiene importe (${fmtMoney(d || h)}) pero falta indicar el nombre de la cuenta.</li>`);
+        return;
+      }
+      if (d > 0 && h > 0) {
+        notes.push(`<li>⚠️ <strong>${name}</strong> (${inferredType}): Cargaste importe en Debe y Haber en la misma línea.</li>`);
+        return;
+      }
+      if (d === 0 && h === 0) {
+        notes.push(`<li>ℹ️ <strong>${name}</strong> (${inferredType}): Cuenta cargada sin importe todavía.</li>`);
+        return;
+      }
+
+      const sideUsed = d > 0 ? "Debe" : "Haber";
+      const amtUsed = d > 0 ? d : h;
+      if (sideUsed === habitualSide) {
+        notes.push(`<li>✓ <strong>${name}</strong> (${inferredType}): $${fmtMoney(amtUsed)} al <strong>${sideUsed}</strong> (movimiento habitual).</li>`);
+      } else {
+        notes.push(`<li>🔄 <strong>${name}</strong> (${inferredType}): $${fmtMoney(amtUsed)} al <strong>${sideUsed}</strong> (opuesto al habitual de <em>${habitualSide}</em>).</li>`);
+      }
+    });
+
+    if (totD === 0 && totH === 0) {
+      notes.push(`<li>⏳ <strong>Partida doble:</strong> Ingresá importes en el Debe y en el Haber.</li>`);
+    } else if (diff < 0.01) {
+      notes.push(`<li>✅ <strong>Cuadrado:</strong> Debe ($${fmtMoney(totD)}) = Haber ($${fmtMoney(totH)}).</li>`);
+    } else {
+      notes.push(`<li>❌ <strong>Diferencia de $${fmtMoney(diff)}:</strong> Debe $${fmtMoney(totD)} vs. Haber $${fmtMoney(totH)}.</li>`);
+    }
+
+    listEl.innerHTML = `<ul style="margin:0; padding-left:18px; display:grid; gap:3px;">${notes.join("")}</ul>`;
+    return { totD, totH, diff, notes };
+  }
+
+  function updateBuilderBalanceOnly() {
+    const d = builderLines.reduce((acc, r) => acc + (Number(r.d) || 0), 0);
+    const h = builderLines.reduce((acc, r) => acc + (Number(r.h) || 0), 0);
+    const diff = Math.abs(d - h);
+    document.getElementById("b-total-debe").textContent = fmtMoney(d);
+    document.getElementById("b-total-haber").textContent = fmtMoney(h);
+    const badge = document.getElementById("b-diff-badge");
+    if (diff < 0.01 && d > 0) {
+      badge.textContent = "Cuadrado (Debe = Haber)";
+      badge.className = "balanced";
+    } else {
+      badge.textContent = `Diferencia: ${fmtMoney(diff)}`;
+      badge.className = "unbalanced";
+    }
+    analyzeBuilderLinesRealTime();
+  }
+
+  function postJournalEntry() {
+    const cleanLines = builderLines
+      .map(l => ({ acc: String(l.acc || "").trim() || "Cuenta sin nombre", d: Number(l.d) || 0, h: Number(l.h) || 0 }))
+      .filter(l => l.d > 0 || l.h > 0);
+
+    if (cleanLines.length < 2) {
+      showToast("Cargá al menos dos líneas con importe mayor a cero.");
+      return;
+    }
+    const totD = cleanLines.reduce((s, l) => s + l.d, 0);
+    const totH = cleanLines.reduce((s, l) => s + l.h, 0);
+    if (Math.abs(totD - totH) >= 0.01) {
+      showToast("El asiento no cuadra: Total Debe debe ser igual a Total Haber.");
+      return;
+    }
+
+    const dateVal = document.getElementById("lab-date").value || new Date().toISOString().slice(0, 10);
+    const concept = document.getElementById("lab-concept").value.trim() || "Asiento contable registrado";
+    const nextId = state.journalEntries.reduce((max, e) => Math.max(max, e.id || 0), 0) + 1;
+
+    cleanLines.forEach(ln => {
+      if (!state.accounts.some(a => normalizeAccName(a.name) === normalizeAccName(ln.acc))) {
+        const tp = inferAccountType(ln.acc);
+        const isCredit = ["Pasivo", "Patrimonio Neto", "Regularizadora de Activo", "Resultado Positivo"].includes(tp);
+        state.accounts.push({
+          name: ln.acc, type: tp,
+          inc: isCredit ? "Haber" : "Debe",
+          dec: isCredit ? "Debe" : "Haber",
+          bal: isCredit ? "Acreedor" : "Deudor",
+          note: "Cuenta agregada desde el Libro Diario."
+        });
+      }
+    });
+
+    const newEntry = { id: nextId, date: dateVal, concept, lines: cleanLines };
+    state.journalEntries.push(newEntry);
+    saveState();
+    document.getElementById("lab-concept").value = "";
+    builderLines = [{ acc: "Caja", d: 0, h: 0 }, { acc: "Ventas", d: 0, h: 0 }];
+    renderBuilder();
+    renderAllAccountingSheets();
+    renderGlossary(document.getElementById("glossary-search").value);
+    window.ContaMasterCloud?.guardarPartida?.({
+      temaContable: "libro_diario", dificultad: "practica",
+      aciertos: 1, casiAciertos: 0, intentos: 1, resuelto: true, detalleEjercicio: newEntry
+    });
+    window.ContaMasterCloud?.syncProgressSnapshot?.({ ultimoAsientoId: nextId });
+    showToast(`Asiento #${nextId} mayorizado y reflejado en Pre-Balance y Balance Final.`);
+  }
+
+  function loadSampleCycle() {
+    state.journalEntries = [
+      { id: 1, date: "2026-11-01", concept: "Aporte inicial de socios", lines: [{ acc: "Caja", d: 100000, h: 0 }, { acc: "Banco Nación c/c", d: 150000, h: 0 }, { acc: "Capital Social", d: 0, h: 250000 }] },
+      { id: 2, date: "2026-11-05", concept: "Compra de mercaderías en cuenta corriente", lines: [{ acc: "Mercaderías", d: 90000, h: 0 }, { acc: "Proveedores", d: 0, h: 90000 }] },
+      { id: 3, date: "2026-11-12", concept: "Venta de mercaderías en efectivo", lines: [{ acc: "Caja", d: 120000, h: 0 }, { acc: "Ventas", d: 0, h: 120000 }] },
+      { id: 4, date: "2026-11-15", concept: "Costo de mercaderías vendidas", lines: [{ acc: "Costo de Mercaderías Vendidas", d: 55000, h: 0 }, { acc: "Mercaderías", d: 0, h: 55000 }] },
+      { id: 5, date: "2026-11-28", concept: "Devengamiento de alquiler del mes", lines: [{ acc: "Alquileres Perdidos", d: 18000, h: 0 }, { acc: "Alquileres a Pagar", d: 0, h: 18000 }] }
+    ];
+    saveState();
+    renderAllAccountingSheets();
+    showToast("Ciclo contable de ejemplo cargado.");
+  }
+
+  function renderAllAccountingSheets() {
+    const logBody = document.getElementById("journal-log-body");
+    const mayorBody = document.getElementById("mayor-body");
+    const tGrid = document.getElementById("t-accounts-grid");
+    const pbBody = document.getElementById("prebalance-body");
+    const erBody = document.getElementById("final-er-body");
+    const espBody = document.getElementById("final-esp-body");
+
+    logBody.innerHTML = "";
+    const accMap = {};
+
+    state.journalEntries.forEach(entry => {
+      entry.lines.forEach((ln, idx) => {
+        const d = Number(ln.d) || 0;
+        const h = Number(ln.h) || 0;
+        if (!accMap[ln.acc]) {
+          accMap[ln.acc] = { name: ln.acc, type: inferAccountType(ln.acc), d: 0, h: 0, moves: [] };
+        }
+        accMap[ln.acc].d += d;
+        accMap[ln.acc].h += h;
+        accMap[ln.acc].moves.push({ date: entry.date || "", concept: entry.concept, d, h });
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono">${idx === 0 ? `#${entry.id}` : ""}</td>
+          <td>
+            ${idx === 0 ? `
+              <div class="stacked-edit-group">
+                <input type="date" class="log-edit-date" data-eid="${entry.id}" value="${entry.date || ""}">
+                <input type="text" class="log-edit-concept" data-eid="${entry.id}" value="${entry.concept || ""}" placeholder="Concepto">
+              </div>
+            ` : `<span class="muted">↳ Línea ${idx + 1} (#${entry.id})</span>`}
+          </td>
+          <td>
+            <input type="text" class="log-edit-acc" data-eid="${entry.id}" data-lidx="${idx}" value="${ln.acc}">
+          </td>
+          <td class="num">
+            <input type="number" step="0.01" class="log-edit-d" data-eid="${entry.id}" data-lidx="${idx}" value="${d || 0}">
+          </td>
+          <td class="num">
+            <input type="number" step="0.01" class="log-edit-h" data-eid="${entry.id}" data-lidx="${idx}" value="${h || 0}">
+          </td>
+          <td>
+            <div style="display:flex; gap:4px;">
+              ${idx === 0 ? `<button type="button" class="ok-btn save-entry-btn" data-id="${entry.id}" title="Guardar cambios">✓</button>` : ""}
+              ${idx === 0 ? `<button type="button" class="danger-btn del-entry-btn" data-id="${entry.id}" title="Eliminar asiento">✕</button>` : ""}
+            </div>
+          </td>
+        `;
+        logBody.appendChild(tr);
+      });
+    });
+
+    logBody.querySelectorAll(".del-entry-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        state.journalEntries = state.journalEntries.filter(e => e.id !== id);
+        saveState();
+        renderAllAccountingSheets();
+        showToast(`Asiento #${id} eliminado.`);
+      });
+    });
+
+    logBody.querySelectorAll(".save-entry-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        const entry = state.journalEntries.find(e => e.id === id);
+        if (!entry) return;
+        const dateInp = logBody.querySelector(`.log-edit-date[data-eid="${id}"]`);
+        const conceptInp = logBody.querySelector(`.log-edit-concept[data-eid="${id}"]`);
+        const accInps = [...logBody.querySelectorAll(`.log-edit-acc[data-eid="${id}"]`)];
+        const dInps = [...logBody.querySelectorAll(`.log-edit-d[data-eid="${id}"]`)];
+        const hInps = [...logBody.querySelectorAll(`.log-edit-h[data-eid="${id}"]`)];
+
+        const updatedLines = accInps.map((aEl, i) => ({
+          acc: aEl.value.trim() || "Cuenta sin nombre",
+          d: Number(dInps[i]?.value) || 0,
+          h: Number(hInps[i]?.value) || 0
+        }));
+
+        const sumD = updatedLines.reduce((s, x) => s + x.d, 0);
+        const sumH = updatedLines.reduce((s, x) => s + x.h, 0);
+        if (Math.abs(sumD - sumH) >= 0.01) {
+          showToast("El asiento editado no cuadra (Debe != Haber).");
+          return;
+        }
+        if (dateInp) entry.date = dateInp.value;
+        if (conceptInp) entry.concept = conceptInp.value.trim() || entry.concept;
+        entry.lines = updatedLines;
+        saveState();
+        renderAllAccountingSheets();
+        showToast(`Asiento #${id} actualizado.`);
+      });
+    });
+
+    mayorBody.innerHTML = "";
+    tGrid.innerHTML = "";
+    pbBody.innerHTML = "";
+    erBody.innerHTML = "";
+    espBody.innerHTML = "";
+
+    let pbSumD = 0, pbSumH = 0, pbSalD = 0, pbSalH = 0;
+    let totRN = 0, totRP = 0, totAct = 0, totPasPN = 0;
+
+    Object.values(accMap).forEach(item => {
+      const diff = item.d - item.h;
+      const salD = diff > 0 ? diff : 0;
+      const salH = diff < 0 ? Math.abs(diff) : 0;
+
+      pbSumD += item.d;
+      pbSumH += item.h;
+      pbSalD += salD;
+      pbSalH += salH;
+
+      const mTr = document.createElement("tr");
+      mTr.innerHTML = `
+        <td><strong>${item.name}</strong></td>
+        <td class="muted">${item.type}</td>
+        <td class="num">${fmtMoney(item.d)}</td>
+        <td class="num">${fmtMoney(item.h)}</td>
+        <td class="num">${salD ? fmtMoney(salD) : "—"}</td>
+        <td class="num">${salH ? fmtMoney(salH) : "—"}</td>
+      `;
+      mayorBody.appendChild(mTr);
+
+      const tCard = document.createElement("div");
+      tCard.className = "t-card";
+      tCard.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <strong>${item.name}</strong>
+          <span class="tag">${item.type}</span>
+        </div>
+        <div class="t-cols">
+          <div>
+            <div class="t-col-h">Debe</div>
+            ${item.moves.filter(m => m.d > 0).map(m => `<div class="t-col-r">${fmtMoney(m.d)}</div>`).join("") || `<div class="muted">—</div>`}
+          </div>
+          <div>
+            <div class="t-col-h">Haber</div>
+            ${item.moves.filter(m => m.h > 0).map(m => `<div class="t-col-r">${fmtMoney(m.h)}</div>`).join("") || `<div class="muted">—</div>`}
+          </div>
+        </div>
+        <div style="margin-top:6px; padding-top:5px; border-top:1px dashed var(--border); font-size:0.75rem; font-family:var(--mono); display:flex; justify-content:space-between;">
+          <span>Saldo:</span>
+          <span>${salD > 0 ? `Deudor ${fmtMoney(salD)}` : salH > 0 ? `Acreedor ${fmtMoney(salH)}` : "0.00"}</span>
+        </div>
+      `;
+      tGrid.appendChild(tCard);
+
+      let colRN = 0, colRP = 0, colAct = 0, colPasPN = 0;
+      if (item.type === "Resultado Negativo") colRN = diff;
+      else if (item.type === "Resultado Positivo") colRP = -diff;
+      else if (item.type === "Regularizadora de Activo") {
+        if (diff < 0) colPasPN = Math.abs(diff);
+        else colAct = -diff;
+      } else if (item.type === "Pasivo" || item.type === "Patrimonio Neto") colPasPN = -diff;
+      else colAct = diff;
+
+      totRN += colRN;
+      totRP += colRP;
+      totAct += colAct;
+      totPasPN += colPasPN;
+
+      const pTr = document.createElement("tr");
+      pTr.innerHTML = `
+        <td>${item.name}</td>
+        <td class="muted">${item.type}</td>
+        <td class="num">${fmtMoney(item.d)}</td>
+        <td class="num">${fmtMoney(item.h)}</td>
+        <td class="num">${salD ? fmtMoney(salD) : "—"}</td>
+        <td class="num">${salH ? fmtMoney(salH) : "—"}</td>
+        <td class="num">${colRN ? fmtMoney(colRN) : "—"}</td>
+        <td class="num">${colRP ? fmtMoney(colRP) : "—"}</td>
+        <td class="num">${colAct ? fmtMoney(colAct) : "—"}</td>
+        <td class="num">${colPasPN ? fmtMoney(colPasPN) : "—"}</td>
+      `;
+      pbBody.appendChild(pTr);
+
+      if (item.type === "Resultado Positivo" || item.type === "Resultado Negativo") {
+        const erTr = document.createElement("tr");
+        const netVal = item.type === "Resultado Positivo" ? -diff : diff;
+        erTr.innerHTML = `
+          <td>${item.name}</td>
+          <td><span class="tag">${item.type}</span></td>
+          <td class="num">${item.type === "Resultado Negativo" ? "-" : "+"}${fmtMoney(Math.abs(netVal))}</td>
+        `;
+        erBody.appendChild(erTr);
+      } else {
+        const espTr = document.createElement("tr");
+        const espVal = item.type === "Activo" ? diff : -diff;
+        espTr.innerHTML = `
+          <td>${item.name}</td>
+          <td><span class="tag">${item.type}</span></td>
+          <td class="num">${fmtMoney(espVal)}</td>
+        `;
+        espBody.appendChild(espTr);
+      }
+    });
+
+    const netResult = totRP - totRN;
+    document.getElementById("pb-sum-d").textContent = fmtMoney(pbSumD);
+    document.getElementById("pb-sum-h").textContent = fmtMoney(pbSumH);
+    document.getElementById("pb-sal-d").textContent = fmtMoney(pbSalD);
+    document.getElementById("pb-sal-h").textContent = fmtMoney(pbSalH);
+    document.getElementById("pb-rn").textContent = fmtMoney(totRN);
+    document.getElementById("pb-rp").textContent = fmtMoney(totRP);
+    document.getElementById("pb-act").textContent = fmtMoney(totAct);
+    document.getElementById("pb-pas-pn").textContent = fmtMoney(totPasPN);
+
+    const adjRN = netResult < 0 ? Math.abs(netResult) : 0;
+    const adjRP = netResult > 0 ? netResult : 0;
+    const adjPasPN = netResult > 0 ? netResult : 0;
+    const adjAct = netResult < 0 ? Math.abs(netResult) : 0;
+
+    document.getElementById("pb-res-rn").textContent = adjRN ? fmtMoney(adjRN) : "—";
+    document.getElementById("pb-res-rp").textContent = adjRP ? fmtMoney(adjRP) : "—";
+    document.getElementById("pb-res-act").textContent = adjAct ? fmtMoney(adjAct) : "—";
+    document.getElementById("pb-res-pas-pn").textContent = adjPasPN ? fmtMoney(adjPasPN) : "—";
+
+    const finRN = totRN + adjRN;
+    const finRP = totRP + adjRP;
+    const finAct = totAct + adjAct;
+    const finPasPN = totPasPN + adjPasPN;
+
+    document.getElementById("pb-fin-rn").textContent = fmtMoney(finRN);
+    document.getElementById("pb-fin-rp").textContent = fmtMoney(finRP);
+    document.getElementById("pb-fin-act").textContent = fmtMoney(finAct);
+    document.getElementById("pb-fin-pas-pn").textContent = fmtMoney(finPasPN);
+
+    const isBalanced = Math.abs(pbSumD - pbSumH) < 0.01 && Math.abs(pbSalD - pbSalH) < 0.01 && Math.abs(finAct - finPasPN) < 0.01;
+    const stEl = document.getElementById("pb-status-text");
+    stEl.textContent = isBalanced ? "Cuadrado — Pre-Balance y Balance Final equilibrados" : "Revisar saldos / diferencia";
+    stEl.className = isBalanced ? "balanced" : "unbalanced";
+
+    const erTag = document.getElementById("er-result-tag");
+    erTag.textContent = `${netResult >= 0 ? "Ganancia Neta" : "Pérdida Neta"}: $${fmtMoney(Math.abs(netResult))}`;
+    erTag.style.color = netResult >= 0 ? "var(--ok)" : "var(--err)";
+
+    const resRow = document.createElement("tr");
+    resRow.innerHTML = `
+      <td><strong>Resultado Neto del Ejercicio</strong></td>
+      <td><span class="tag">${netResult >= 0 ? "Ganancia" : "Pérdida"}</span></td>
+      <td class="num"><strong>${netResult >= 0 ? "+" : "-"}${fmtMoney(Math.abs(netResult))}</strong></td>
+    `;
+    erBody.appendChild(resRow);
+
+    const espResRow = document.createElement("tr");
+    espResRow.innerHTML = `
+      <td><strong>Resultado del Ejercicio (al PN)</strong></td>
+      <td><span class="tag">Patrimonio Neto</span></td>
+      <td class="num"><strong>${fmtMoney(netResult)}</strong></td>
+    `;
+    espBody.appendChild(espResRow);
+
+    const espTotRow = document.createElement("tr");
+    espTotRow.innerHTML = `
+      <th colspan="2">TOTAL ACTIVO vs. PASIVO + PN FINAL</th>
+      <th class="num">${fmtMoney(finAct)} / ${fmtMoney(finPasPN)}</th>
+    `;
+    espBody.appendChild(espTotRow);
+  }
+
+  function generateClosingEntry() {
+    const accMap = {};
+    state.journalEntries.forEach(e => e.lines.forEach(l => {
+      if (!accMap[l.acc]) accMap[l.acc] = { type: inferAccountType(l.acc), d: 0, h: 0 };
+      accMap[l.acc].d += Number(l.d) || 0;
+      accMap[l.acc].h += Number(l.h) || 0;
+    }));
+
+    const lines = [];
+    let totalRP = 0, totalRN = 0;
+
+    Object.entries(accMap).forEach(([acc, v]) => {
+      const diff = v.d - v.h;
+      if (v.type === "Resultado Positivo" && diff < -0.009) {
+        const amt = Math.abs(diff);
+        totalRP += amt;
+        lines.push({ acc, d: amt, h: 0 });
+      } else if (v.type === "Resultado Negativo" && diff > 0.009) {
+        totalRN += diff;
+        lines.push({ acc, d: 0, h: diff });
+      }
+    });
+
+    if (!lines.length) {
+      showToast("No hay saldos de cuentas de Resultado pendientes de refundición.");
+      return;
+    }
+
+    const net = totalRP - totalRN;
+    if (net > 0.009) lines.push({ acc: "Resultados Acumulados", d: 0, h: net });
+    else if (net < -0.009) lines.push({ acc: "Resultados Acumulados", d: Math.abs(net), h: 0 });
+
+    const nextId = state.journalEntries.reduce((max, e) => Math.max(max, e.id || 0), 0) + 1;
+    const closingEntry = { id: nextId, date: new Date().toISOString().slice(0, 10), concept: "Refundición de cuentas de Resultado al cierre", lines };
+    state.journalEntries.push(closingEntry);
+    saveState();
+    renderAllAccountingSheets();
+    window.ContaMasterCloud?.guardarPartida?.({ temaContable: "cierre_refundicion", dificultad: "avanzado", aciertos: 1, casiAciertos: 0, intentos: 1, resuelto: true, detalleEjercicio: closingEntry });
+    window.ContaMasterCloud?.syncProgressSnapshot?.({ cierreRefundicionId: nextId });
+    showToast(`Asiento de refundición #${nextId} registrado en el Libro Diario.`);
+  }
+
+  function renderEventsList() {
+    const wrap = document.getElementById("events-list");
+    wrap.innerHTML = "";
+    state.events.forEach(ev => {
+      const card = document.createElement("div");
+      card.className = "event-card";
+      card.innerHTML = `
+        <div>
+          <span class="tag">${ev.category}</span>
+          <div style="font-weight:700; margin-top:6px;">${ev.name}</div>
+          <div class="muted" style="font-size:0.78rem; margin-top:4px;">${ev.desc}</div>
+          <div class="mono" style="font-size:0.76rem; margin-top:6px; color:var(--accent);">Monto base: $${fmtMoney(ev.amount)}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="ok-btn ev-use-btn" data-id="${ev.id}">Al Diario</button>
+          <button type="button" class="ev-edit-btn" data-id="${ev.id}">Editar</button>
+          <button type="button" class="danger-btn ev-del-btn" data-id="${ev.id}">✕</button>
+        </div>
+      `;
+      wrap.appendChild(card);
+    });
+
+    wrap.querySelectorAll(".ev-use-btn").forEach(btn => btn.addEventListener("click", () => applyEventToLabById(btn.dataset.id)));
+    wrap.querySelectorAll(".ev-edit-btn").forEach(btn => btn.addEventListener("click", () => loadEventIntoForm(btn.dataset.id)));
+    wrap.querySelectorAll(".ev-del-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.events = state.events.filter(e => e.id !== btn.dataset.id);
+        saveState();
+        renderEventsList();
+        showToast("Evento eliminado.");
+      });
+    });
+  }
+
+  function renderEventFormLines() {
+    const amt = Number(document.getElementById("ev-amount").value) || 0;
+    const tbody = document.getElementById("ev-lines-body");
+    tbody.innerHTML = "";
+    eventFormLines.forEach((ln, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="ev-l-acc" value="${ln.acc}" placeholder="Nombre de cuenta"></td>
+        <td><input type="number" step="0.01" class="ev-l-d" value="${(ln.dRatio * amt).toFixed(2)}"></td>
+        <td><input type="number" step="0.01" class="ev-l-h" value="${(ln.hRatio * amt).toFixed(2)}"></td>
+        <td><button type="button" class="ev-l-del" ${eventFormLines.length <= 2 ? "disabled" : ""}>✕</button></td>
+      `;
+      tr.querySelector(".ev-l-acc").addEventListener("input", e => { eventFormLines[idx].acc = e.target.value; });
+      tr.querySelector(".ev-l-d").addEventListener("input", e => {
+        const curAmt = Number(document.getElementById("ev-amount").value) || 1;
+        eventFormLines[idx].dRatio = (Number(e.target.value) || 0) / curAmt;
+      });
+      tr.querySelector(".ev-l-h").addEventListener("input", e => {
+        const curAmt = Number(document.getElementById("ev-amount").value) || 1;
+        eventFormLines[idx].hRatio = (Number(e.target.value) || 0) / curAmt;
+      });
+      tr.querySelector(".ev-l-del").addEventListener("click", () => {
+        if (eventFormLines.length > 2) {
+          eventFormLines.splice(idx, 1);
+          renderEventFormLines();
+        }
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function loadEventIntoForm(id) {
+    const ev = state.events.find(e => e.id === id);
+    if (!ev) return;
+    editingEventId = ev.id;
+    document.getElementById("event-form-title").textContent = `Editando: ${ev.name}`;
+    document.getElementById("ev-name").value = ev.name;
+    document.getElementById("ev-category").value = ev.category;
+    document.getElementById("ev-amount").value = ev.amount;
+    document.getElementById("ev-desc").value = ev.desc;
+    eventFormLines = structuredClone(ev.lines);
+    renderEventFormLines();
+  }
+
+  function applyEventToLabById(id) {
+    const ev = state.events.find(e => e.id === id);
+    if (!ev) return;
+    const amt = Number(ev.amount) || 0;
+    builderLines = ev.lines.map(l => ({
+      acc: l.acc,
+      d: Number((l.dRatio * amt).toFixed(2)),
+      h: Number((l.hRatio * amt).toFixed(2))
+    }));
+    document.getElementById("lab-concept").value = `${ev.name} — $${fmtMoney(amt)}`;
+    switchTab("lab");
+    renderBuilder();
+    showToast(`Evento "${ev.name}" cargado en el Libro Diario.`);
+  }
+
+  function renderKardexRows() {
+    const tbody = document.getElementById("kardex-rows");
+    tbody.innerHTML = "";
+    kardexRows.forEach((r, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <select class="k-type">
+            <option value="EI" ${r.type === "EI" ? "selected" : ""}>Existencia Inicial</option>
+            <option value="C" ${r.type === "C" ? "selected" : ""}>Compra</option>
+            <option value="V" ${r.type === "V" ? "selected" : ""}>Venta (Salida)</option>
+          </select>
+        </td>
+        <td><input type="number" step="1" class="k-qty" value="${r.qty}"></td>
+        <td><input type="number" step="0.01" class="k-cost" value="${r.cost}" ${r.type === "V" ? "disabled" : ""}></td>
+        <td><button type="button" class="k-del" ${kardexRows.length <= 1 ? "disabled" : ""}>✕</button></td>
+      `;
+      tr.querySelector(".k-type").addEventListener("change", e => { kardexRows[idx].type = e.target.value; renderKardexRows(); });
+      tr.querySelector(".k-qty").addEventListener("input", e => { kardexRows[idx].qty = Math.max(0, Number(e.target.value) || 0); });
+      tr.querySelector(".k-cost").addEventListener("input", e => { kardexRows[idx].cost = Math.max(0, Number(e.target.value) || 0); });
+      tr.querySelector(".k-del").addEventListener("click", () => { kardexRows.splice(idx, 1); renderKardexRows(); });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function calculateCMV() {
+    const method = document.getElementById("cmv-method").value;
+    const ledgerBody = document.getElementById("kardex-ledger-body");
+    ledgerBody.innerHTML = "";
+
+    let cmvTotal = 0;
+    let layers = [];
+
+    kardexRows.forEach((r, idx) => {
+      const qty = Number(r.qty) || 0;
+      const cost = Number(r.cost) || 0;
+      let moveCmv = 0;
+      let cuDisplay = cost;
+
+      if (r.type === "EI" || r.type === "C") {
+        if (qty > 0) layers.push({ qty, cost });
+      } else if (r.type === "V" && qty > 0) {
+        let need = qty;
+        if (method === "PPP") {
+          const totalQty = layers.reduce((s, l) => s + l.qty, 0);
+          const totalVal = layers.reduce((s, l) => s + l.qty * l.cost, 0);
+          const ppp = totalQty > 0 ? totalVal / totalQty : 0;
+          cuDisplay = ppp;
+          const take = Math.min(need, totalQty);
+          moveCmv = take * ppp;
+          cmvTotal += moveCmv;
+          const ratio = totalQty > 0 ? Math.max(0, (totalQty - take) / totalQty) : 0;
+          layers = layers.map(l => ({ qty: l.qty * ratio, cost: l.cost })).filter(l => l.qty > 0.0001);
+        } else if (method === "PEPS") {
+          for (let i = 0; i < layers.length && need > 0; i++) {
+            const take = Math.min(need, layers[i].qty);
+            moveCmv += take * layers[i].cost;
+            layers[i].qty -= take;
+            need -= take;
+          }
+          cuDisplay = qty > 0 ? moveCmv / qty : 0;
+          cmvTotal += moveCmv;
+          layers = layers.filter(l => l.qty > 0.0001);
+        } else if (method === "UEPS") {
+          for (let i = layers.length - 1; i >= 0 && need > 0; i--) {
+            const take = Math.min(need, layers[i].qty);
+            moveCmv += take * layers[i].cost;
+            layers[i].qty -= take;
+            need -= take;
+          }
+          cuDisplay = qty > 0 ? moveCmv / qty : 0;
+          cmvTotal += moveCmv;
+          layers = layers.filter(l => l.qty > 0.0001);
+        }
+      }
+
+      const curQty = layers.reduce((s, l) => s + l.qty, 0);
+      const curVal = layers.reduce((s, l) => s + l.qty * l.cost, 0);
+      const opLabel = r.type === "EI" ? "Existencia Inicial" : r.type === "C" ? "Compra" : "Venta";
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="mono">${idx + 1}</td>
+        <td>${opLabel}</td>
+        <td class="num">${qty}</td>
+        <td class="num">${fmtMoney(cuDisplay)}</td>
+        <td class="num">${moveCmv > 0 ? fmtMoney(moveCmv) : "—"}</td>
+        <td class="num">${curQty.toFixed(0)}</td>
+        <td class="num">${fmtMoney(curVal)}</td>
+      `;
+      ledgerBody.appendChild(tr);
+    });
+
+    const efQty = layers.reduce((s, l) => s + l.qty, 0);
+    const efVal = layers.reduce((s, l) => s + l.qty * l.cost, 0);
+
+    document.getElementById("kpi-cmv").textContent = `$${fmtMoney(cmvTotal)}`;
+    document.getElementById("kpi-ef-val").textContent = `$${fmtMoney(efVal)}`;
+    document.getElementById("kpi-ef-qty").textContent = `${efQty.toFixed(0)} u.`;
+    document.getElementById("cmv-detail").textContent = `Criterio aplicado: ${method}. Para registrar en el Diario: Costo de Mercaderías Vendidas (Debe) $${fmtMoney(cmvTotal)} / Mercaderías (Haber) $${fmtMoney(cmvTotal)}.`;
+  }
+
+  function renderBankItems() {
+    const tbody = document.getElementById("bank-items-body");
+    tbody.innerHTML = "";
+    bankItems.forEach((item, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${item.desc}</td>
+        <td><span class="tag">${item.target === "book" ? "Contabilidad (Libros)" : "Extracto Bancario"}</span></td>
+        <td class="num">${item.delta >= 0 ? "+" : ""}${fmtMoney(item.delta)}</td>
+        <td><button type="button" class="b-del-item">✕</button></td>
+      `;
+      tr.querySelector(".b-del-item").addEventListener("click", () => {
+        bankItems.splice(idx, 1);
+        renderBankItems();
+        calculateBankReconciliation();
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function calculateBankReconciliation() {
+    const bookInit = Number(document.getElementById("bank-book-init").value) || 0;
+    const stmtInit = Number(document.getElementById("bank-stmt-init").value) || 0;
+    const bookAdj = bankItems.filter(i => i.target === "book").reduce((s, i) => s + Number(i.delta), 0);
+    const stmtAdj = bankItems.filter(i => i.target === "stmt").reduce((s, i) => s + Number(i.delta), 0);
+    const bookFinal = bookInit + bookAdj;
+    const stmtFinal = stmtInit + stmtAdj;
+    const diff = bookFinal - stmtFinal;
+
+    document.getElementById("kpi-bank-book").textContent = `$${fmtMoney(bookFinal)}`;
+    document.getElementById("kpi-bank-stmt").textContent = `$${fmtMoney(stmtFinal)}`;
+    const diffEl = document.getElementById("kpi-bank-diff");
+    diffEl.textContent = `$${fmtMoney(diff)}`;
+    diffEl.style.color = Math.abs(diff) < 0.01 ? "var(--ok)" : "var(--err)";
+  }
+
+  function sendBankBookAdjustmentsToLab() {
+    const bookAdjItems = bankItems.filter(i => i.target === "book" && Math.abs(Number(i.delta)) > 0.009);
+    if (!bookAdjItems.length) {
+      showToast("No hay partidas de ajuste sobre Contabilidad (Libros) para enviar.");
+      return;
+    }
+    const lines = [];
+    bookAdjItems.forEach(item => {
+      const amt = Math.abs(Number(item.delta));
+      if (item.delta < 0) {
+        lines.push({ acc: "Gastos Bancarios", d: amt, h: 0 });
+        lines.push({ acc: "Banco Nación c/c", d: 0, h: amt });
+      } else {
+        lines.push({ acc: "Banco Nación c/c", d: amt, h: 0 });
+        lines.push({ acc: "Intereses Ganados", d: 0, h: amt });
+      }
+    });
+    builderLines = lines;
+    document.getElementById("lab-concept").value = "Ajustes por Conciliación Bancaria en Libros";
+    switchTab("lab");
+    renderBuilder();
+    showToast("Ajustes contables cargados en el Libro Diario.");
+  }
+
+  function renderGlossary(filterText = "") {
+    const q = String(filterText || "").trim().toLowerCase();
+    const tbody = document.getElementById("glossary-body");
+    const rows = state.accounts.filter(a =>
+      !q || a.name.toLowerCase().includes(q) || a.type.toLowerCase().includes(q) || (a.note || "").toLowerCase().includes(q)
+    );
+    tbody.innerHTML = rows.map(a => `
+      <tr>
+        <td><strong>${a.name}</strong></td>
+        <td><span class="tag">${a.type}</span></td>
+        <td class="mono">${a.inc}</td>
+        <td class="mono">${a.dec}</td>
+        <td class="mono">${a.bal}</td>
+        <td class="muted">${a.note || ""}</td>
+        <td><button type="button" class="danger-btn acc-rm-btn" data-name="${a.name}" title="Quitar cuenta">✕</button></td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll(".acc-rm-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.accounts = state.accounts.filter(acc => acc.name !== btn.dataset.name);
+        saveState();
+        renderGlossary(document.getElementById("glossary-search").value);
+        renderBuilder();
+        showToast("Cuenta quitada del Plan.");
+      });
+    });
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".view").forEach(v => {
+      v.classList.toggle("active", v.id === `view-${tabName}`);
+    });
+    if (tabName === "lab" || tabName === "prebalance") renderAllAccountingSheets();
+  }
+
+  function renderAllGame() {
+    renderHeaderStats();
+    renderLevels();
+    renderChallenge();
+    renderMedals();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "contamaster_pro_v9_integral.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Progreso, cuentas y asientos exportados en JSON.");
+    });
+
+    document.getElementById("btn-import").addEventListener("click", () => {
+      document.getElementById("import-file-input").click();
+    });
+
+    document.getElementById("import-file-input").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          state = { ...structuredClone(DEFAULT_STATE), ...imported };
+          saveState();
+          applyTheme();
+          renderAllGame();
+          renderBuilder();
+          renderAllAccountingSheets();
+          renderEventsList();
+          renderGlossary();
+          showToast("Datos importados correctamente.");
+        } catch {
+          showToast("El archivo JSON no es válido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      selectedOptionIndex = null;
+      applyTheme();
+      renderAllGame();
+      renderBuilder();
+      renderAllAccountingSheets();
+      renderEventsList();
+      renderGlossary();
+      showToast("Aplicación reiniciada al estado inicial.");
+    });
+
+    document.getElementById("btn-randomize-ch").addEventListener("click", () => {
+      const ch = getChallengeById(state.currentChallengeId);
+      state.seeds[ch.id] = generateSeed(ch.id);
+      selectedOptionIndex = null;
+      document.getElementById("ch-feedback").className = "feedback-box";
+      saveState();
+      renderChallenge();
+      showToast("Nuevos importes y cuentas generados.");
+    });
+
+    document.getElementById("btn-hint").addEventListener("click", () => {
+      const ch = getChallengeById(state.currentChallengeId);
+      const seed = getSeed(ch.id);
+      state.points = Math.max(0, state.points - 15);
+      saveState();
+      renderHeaderStats();
+      setAbigailMessage(`<strong>Pista (-15 pts):</strong> ${interpolate(ch.hint, seed)}`, "idle", true);
+      showToast("Pista revelada (-15 pts).");
+    });
+
+    document.getElementById("btn-check").addEventListener("click", checkCurrentChallenge);
+    document.getElementById("btn-send-to-lab").addEventListener("click", sendChallengeToLab);
+
+    document.getElementById("btn-prev-ch").addEventListener("click", () => {
+      const prevId = Math.max(1, state.currentChallengeId - 1);
+      const prevCh = getChallengeById(prevId);
+      if (!isLevelUnlocked(prevCh.level)) return;
+      state.currentChallengeId = prevId;
+      state.selectedLevel = prevCh.level;
+      selectedOptionIndex = null;
+      document.getElementById("ch-feedback").className = "feedback-box";
+      saveState();
+      renderAllGame();
+    });
+
+    document.getElementById("btn-next-ch").addEventListener("click", () => {
+      const nextId = Math.min(50, state.currentChallengeId + 1);
+      const nextCh = getChallengeById(nextId);
+      if (!isLevelUnlocked(nextCh.level)) {
+        showToast("Completá más desafíos del nivel actual para desbloquear el siguiente.");
+        return;
+      }
+      state.currentChallengeId = nextId;
+      state.selectedLevel = nextCh.level;
+      selectedOptionIndex = null;
+      document.getElementById("ch-feedback").className = "feedback-box";
+      saveState();
+      renderAllGame();
+    });
+
+    document.getElementById("btn-review-near").addEventListener("click", () => {
+      const nearList = CHALLENGE_TEMPLATES.filter(c => state.challenges[c.id]?.status === "near");
+      if (!nearList.length) {
+        showToast("No tenés desafíos marcados como '¡Casi!' por ahora.");
+        return;
+      }
+      state.reviewNearMode = !state.reviewNearMode;
+      if (state.reviewNearMode) {
+        state.currentChallengeId = nearList[0].id;
+        state.selectedLevel = nearList[0].level;
+      }
+      selectedOptionIndex = null;
+      saveState();
+      renderAllGame();
+    });
+
+    document.getElementById("btn-start-exam").addEventListener("click", startExam);
+    document.getElementById("btn-stop-exam").addEventListener("click", finishExam);
+
+    document.addEventListener("keydown", e => {
+      const onGame = document.getElementById("view-game").classList.contains("active");
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      if (!onGame || tag === "input" || tag === "select" || tag === "textarea") return;
+      const ch = getChallengeById(state.currentChallengeId);
+      if (ch.type === "mcq") {
+        const mapKey = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2, "4": 3, "d": 3 };
+        const k = e.key.toLowerCase();
+        if (k in mapKey && mapKey[k] < ch.options.length) {
+          selectedOptionIndex = mapKey[k];
+          renderChallenge();
+        }
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkCurrentChallenge();
+      }
+    });
+
+    document.getElementById("btn-add-line").addEventListener("click", () => {
+      builderLines.push({ acc: "Caja", d: 0, h: 0 });
+      renderBuilder();
+    });
+    document.getElementById("btn-post-entry").addEventListener("click", postJournalEntry);
+    document.getElementById("btn-load-sample-cycle").addEventListener("click", loadSampleCycle);
+    document.getElementById("btn-clear-lab").addEventListener("click", () => {
+      state.journalEntries = [];
+      saveState();
+      renderAllAccountingSheets();
+      showToast("Libro Diario vaciado.");
+    });
+
+    document.getElementById("btn-generate-closing").addEventListener("click", generateClosingEntry);
+
+    document.getElementById("ev-amount").addEventListener("input", renderEventFormLines);
+    document.getElementById("btn-ev-add-line").addEventListener("click", () => {
+      eventFormLines.push({ acc: "Caja", dRatio: 0, hRatio: 0 });
+      renderEventFormLines();
+    });
+    document.getElementById("btn-save-event").addEventListener("click", () => {
+      const name = document.getElementById("ev-name").value.trim();
+      if (!name) { showToast("Ingresá un nombre para el evento."); return; }
+      const evObj = {
+        id: editingEventId || `ev-${Date.now()}`,
+        name,
+        category: document.getElementById("ev-category").value,
+        amount: Math.max(0, Number(document.getElementById("ev-amount").value) || 0),
+        desc: document.getElementById("ev-desc").value.trim() || "Evento contable editable.",
+        lines: structuredClone(eventFormLines)
+      };
+      const idx = state.events.findIndex(e => e.id === evObj.id);
+      if (idx >= 0) state.events[idx] = evObj;
+      else state.events.unshift(evObj);
+      editingEventId = evObj.id;
+      saveState();
+      renderEventsList();
+      showToast("Evento guardado.");
+    });
+    document.getElementById("btn-apply-event-to-lab").addEventListener("click", () => {
+      const amt = Number(document.getElementById("ev-amount").value) || 0;
+      const name = document.getElementById("ev-name").value.trim() || "Evento contable";
+      builderLines = eventFormLines.map(l => ({
+        acc: l.acc || "Caja",
+        d: Number((l.dRatio * amt).toFixed(2)),
+        h: Number((l.hRatio * amt).toFixed(2))
+      }));
+      document.getElementById("lab-concept").value = `${name} — $${fmtMoney(amt)}`;
+      switchTab("lab");
+      renderBuilder();
+      showToast("Evento cargado en el Libro Diario.");
+    });
+    document.getElementById("btn-new-event").addEventListener("click", () => {
+      editingEventId = null;
+      document.getElementById("event-form-title").textContent = "Crear Nuevo Evento Contable";
+      document.getElementById("ev-name").value = "";
+      document.getElementById("ev-amount").value = "10000";
+      document.getElementById("ev-desc").value = "";
+      eventFormLines = [{ acc: "Caja", dRatio: 1, hRatio: 0 }, { acc: "Ventas", dRatio: 0, hRatio: 1 }];
+      renderEventFormLines();
+    });
+    document.getElementById("btn-reset-events").addEventListener("click", () => {
+      state.events = structuredClone(DEFAULT_EVENTS);
+      saveState();
+      renderEventsList();
+      showToast("Eventos predefinidos restaurados.");
+    });
+
+    document.getElementById("btn-add-kardex-row").addEventListener("click", () => {
+      kardexRows.push({ type: "C", qty: 10, cost: 100 });
+      renderKardexRows();
+    });
+    document.getElementById("btn-calc-cmv").addEventListener("click", calculateCMV);
+    document.getElementById("cmv-method").addEventListener("change", calculateCMV);
+    document.getElementById("btn-sample-kardex").addEventListener("click", () => {
+      kardexRows = [
+        { type: "EI", qty: 20, cost: 100 },
+        { type: "C", qty: 30, cost: 120 },
+        { type: "V", qty: 25, cost: 0 },
+        { type: "C", qty: 20, cost: 140 },
+        { type: "V", qty: 15, cost: 0 }
+      ];
+      renderKardexRows();
+      calculateCMV();
+      showToast("Caso de ejemplo de inventario cargado.");
+    });
+
+    document.getElementById("btn-add-bank-item").addEventListener("click", () => {
+      const kind = document.getElementById("bank-item-type").value;
+      const rawAmt = Math.abs(Number(document.getElementById("bank-item-amt").value) || 0);
+      if (rawAmt <= 0) { showToast("Ingresá un monto mayor a cero."); return; }
+      const mapKind = {
+        cheque_pend: { desc: "Cheque pendiente de cobro", target: "stmt", delta: -rawAmt },
+        dep_trans: { desc: "Depósito en tránsito", target: "stmt", delta: rawAmt },
+        gasto_banc: { desc: "Gastos / comisiones bancarias", target: "book", delta: -rawAmt },
+        cred_banc: { desc: "Crédito / cobranza bancaria", target: "book", delta: rawAmt }
+      };
+      bankItems.push(mapKind[kind]);
+      document.getElementById("bank-item-amt").value = "";
+      renderBankItems();
+      calculateBankReconciliation();
+    });
+    document.getElementById("btn-calc-bank").addEventListener("click", calculateBankReconciliation);
+    document.getElementById("btn-bank-adjust-to-lab").addEventListener("click", sendBankBookAdjustmentsToLab);
+    document.getElementById("btn-sample-bank").addEventListener("click", () => {
+      document.getElementById("bank-book-init").value = 120000;
+      document.getElementById("bank-stmt-init").value = 135000;
+      bankItems = [
+        { desc: "Cheque N° 402 pendiente", target: "stmt", delta: -18000 },
+        { desc: "Depósito 48hs en tránsito", target: "stmt", delta: 10000 },
+        { desc: "Comisión mantenimiento cuenta", target: "book", delta: -4000 },
+        { desc: "Cobranza acreditada por banco", target: "book", delta: 11000 }
+      ];
+      renderBankItems();
+      calculateBankReconciliation();
+      showToast("Caso de conciliación bancaria cargado.");
+    });
+
+    document.getElementById("btn-add-account").addEventListener("click", () => {
+      const name = document.getElementById("new-acc-name").value.trim();
+      if (!name) { showToast("Ingresá el nombre de la cuenta."); return; }
+      const type = document.getElementById("new-acc-type").value;
+      const note = document.getElementById("new-acc-note").value.trim() || "Cuenta personalizada.";
+      const isCredit = ["Pasivo", "Patrimonio Neto", "Regularizadora de Activo", "Resultado Positivo"].includes(type);
+      const accObj = {
+        name, type,
+        inc: isCredit ? "Haber" : "Debe",
+        dec: isCredit ? "Debe" : "Haber",
+        bal: isCredit ? "Acreedor" : "Deudor",
+        note
+      };
+      const idx = state.accounts.findIndex(a => normalizeAccName(a.name) === normalizeAccName(name));
+      if (idx >= 0) state.accounts[idx] = accObj;
+      else state.accounts.push(accObj);
+      saveState();
+      document.getElementById("new-acc-name").value = "";
+      document.getElementById("new-acc-note").value = "";
+      renderGlossary(document.getElementById("glossary-search").value);
+      renderBuilder();
+      showToast(`Cuenta "${name}" guardada en el Plan.`);
+    });
+
+    document.getElementById("btn-reset-accounts").addEventListener("click", () => {
+      state.accounts = structuredClone(DEFAULT_ACCOUNTS);
+      saveState();
+      renderGlossary(document.getElementById("glossary-search").value);
+      renderBuilder();
+      showToast("Plan de cuentas restaurado.");
+    });
+
+    document.getElementById("btn-abigail-audit-now")?.addEventListener("click", () => {
+      const res = analyzeBuilderLinesRealTime();
+      if (!res) return;
+      const summary = res.diff < 0.01 && res.totD > 0
+        ? `Tu asiento está cuadrado en <strong>$${fmtMoney(res.totD)}</strong>. Revisá cada rubro para confirmar si el sentido (Debe/Haber) coincide con la operación.`
+        : `Tenés una diferencia de <strong>$${fmtMoney(res.diff)}</strong> (Debe: $${fmtMoney(res.totD)} / Haber: $${fmtMoney(res.totH)}).`;
+      setAbigailMessage(`<strong>Revisión en vivo del Diario:</strong> ${summary}`, res.diff < 0.01 && res.totD > 0 ? "happy" : "near", true);
+    });
+
+    document.getElementById("glossary-search").addEventListener("input", e => {
+      renderGlossary(e.target.value);
+    });
+  }
+
+  applyTheme();
+  bindEvents();
+  renderAllGame();
+  renderBuilder();
+  renderAllAccountingSheets();
+  renderEventsList();
+  renderEventFormLines();
+  renderKardexRows();
+  calculateCMV();
+  renderBankItems();
+  calculateBankReconciliation();
+  renderGlossary();
+})();
+</script>
+
+  <!-- ==================== ASISTENTE ABIGAIL (OPENROUTER FREE MODELS + /api/v1/models AUTO ROTATION + CEREBRO NUBE + FALLBACK LOCAL) ==================== -->
+  <div class="abigail-dock" id="abigail-dock" aria-live="polite">
+    <div class="abigail-bubble" id="assistant-msg" role="dialog" aria-label="Mensaje de Abigail">
+      <div class="abigail-bubble-top">
+        <span class="abigail-bubble-title" id="abigail-status-label">Abigail · Asistente</span>
+        <button type="button" class="abigail-bubble-close" id="abigail-close-btn" title="Ocultar burbuja">✕</button>
+      </div>
+      <div id="abigail-bubble-text">¡Hola! Soy <strong>Abigail</strong>. Consulto <code>/api/v1/models</code> para usar solo modelos <strong>:free</strong> de texto/chat, roto automáticamente si alguno falla y aplico las reglas guardadas en tu nube.</div>
+      <div class="abigail-quick-prompts">
+        <button type="button" data-ask="clasificacion">¿Qué cuentas?</button>
+        <button type="button" data-ask="partida-doble">Partida doble</button>
+        <button type="button" data-ask="casi">¿Qué es "¡Casi!"?</button>
+        <button type="button" data-ask="devengamiento">Concepto clave</button>
+      </div>
+      <div class="abigail-chat-form" id="abigail-chat-form">
+        <textarea id="abigail-chat-input" placeholder="Preguntale a Abigail (ej.: ¿Cómo se registra un arqueo de caja con faltante?)"></textarea>
+        <button type="button" class="primary" id="abigail-chat-send">Enviar consulta a Abigail</button>
+      </div>
+
+      <!-- CEREBRO PERSISTENTE DE ABIGAIL EN SUPABASE (abigail_conocimiento) -->
+      <details class="abigail-endpoint-box" id="abigail-brain-box" open>
+        <summary class="muted" style="font-size:0.74rem; font-weight:700; cursor:pointer; user-select:none;">🧠 Enseñar / Corregir a Abigail (Nube Sync)</summary>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+          <label for="abigail-rule-topic" class="muted" style="font-size:0.72rem;">Tema o corrección:</label>
+          <input type="text" id="abigail-rule-topic" placeholder="Ej.: Cheques diferidos / IVA / Previsión">
+          <label for="abigail-rule-text" class="muted" style="font-size:0.72rem;">Regla o criterio que Abigail debe recordar:</label>
+          <textarea id="abigail-rule-text" rows="2" placeholder="Escribí qué tiene que saber o cómo corregir sus respuestas..."></textarea>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="abigail-mini-btn ok-btn" id="abigail-rule-save">💾 Guardar regla</button>
+            <button type="button" class="abigail-mini-btn" id="abigail-rule-reload">↻ Sincronizar</button>
+          </div>
+          <div id="abigail-brain-status" class="muted" style="font-size:0.71rem;">Reglas listas para sincronizar.</div>
+          <div id="abigail-rules-list" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto;"></div>
+        </div>
+      </details>
+
+      <details class="abigail-endpoint-box" id="abigail-advanced-config">
+        <summary class="muted" style="font-size:0.74rem; font-weight:700; cursor:pointer; user-select:none;">API Propia · OpenRouter Free Models + Rotación Auto</summary>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+          <label for="abigail-or-preset" class="muted" style="font-size:0.72rem;">Elegí un Modelo Gratis (:free) o Auto-Rotación:</label>
+          <select id="abigail-or-preset">
+            <option value="auto-free">Rotación Automática :free (consulta /api/v1/models y rota ante error)</option>
+            <option value="openrouter/free">Auto Free Router (openrouter/free — elige gratis disponible)</option>
+            <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct (:free)</option>
+            <option value="google/gemma-3-27b-it:free">Google Gemma 3 27B (:free)</option>
+            <option value="mistralai/mistral-small-3.1-24b-instruct:free">Mistral Small 3.1 24B (:free)</option>
+            <option value="qwen/qwen3-235b-a22b:free">Qwen 3 235B (:free)</option>
+            <option value="deepseek/deepseek-r1-0528:free">DeepSeek R1 (:free)</option>
+            <option value="custom">-- Otro ID de modelo personalizado --</option>
+          </select>
+
+          <div class="abigail-row-2">
+            <div>
+              <label for="abigail-or-model" class="muted" style="font-size:0.72rem;">ID del Modelo:</label>
+              <input type="text" id="abigail-or-model" placeholder="auto-free">
+            </div>
+            <div>
+              <label for="abigail-or-maxtokens" class="muted" style="font-size:0.72rem;">Max Tokens (límite):</label>
+              <input type="number" id="abigail-or-maxtokens" min="128" max="8192" step="128" value="1024">
+            </div>
+          </div>
+
+          <label for="abigail-or-endpoint" class="muted" style="font-size:0.72rem;">Endpoint API:</label>
+          <input type="url" id="abigail-or-endpoint" placeholder="https://openrouter.ai/api/v1/chat/completions">
+
+          <label for="abigail-or-apikey" class="muted" style="font-size:0.72rem;">Tu API Key (OpenRouter):</label>
+          <input type="password" id="abigail-or-apikey" placeholder="sk-or-v1-...">
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="abigail-mini-btn ok-btn" id="abigail-or-save">Guardar API</button>
+            <button type="button" class="abigail-mini-btn" id="abigail-or-refresh-models">Actualizar :free</button>
+            <button type="button" class="abigail-mini-btn" id="abigail-or-test">Probar API</button>
+            <button type="button" class="abigail-mini-btn danger-btn" id="abigail-or-clear">Borrar clave</button>
+          </div>
+          <div id="abigail-or-status" class="muted" style="font-size:0.72rem;">Modo respaldo local activo (sin clave guardada).</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="abigail-bar">
+      <button type="button" class="abigail-avatar-btn" id="abigail-avatar-btn" title="Hablar con Abigail" aria-label="Hablar con Abigail">
+        <svg class="abigail-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <g class="ab-body">
+            <path d="M17 24 C17 12, 47 12, 47 24 L49 46 C49 49, 44 50, 42 47 L41 36 L23 36 L22 47 C20 50, 15 49, 15 46 Z" fill="#5c3a21"/>
+            <path d="M19 46 C19 41, 45 41, 45 46 L48 61 L16 61 Z" fill="#f8fafc"/>
+            <circle cx="26" cy="51" r="2.2" fill="#1e293b"/>
+            <circle cx="32" cy="50" r="2.2" fill="#1e293b"/>
+            <circle cx="38" cy="51" r="2.2" fill="#1e293b"/>
+            <circle cx="29" cy="56" r="2.2" fill="#1e293b"/>
+            <circle cx="35" cy="56" r="2.2" fill="#1e293b"/>
+            <g class="ab-arm-r">
+              <path d="M44 45 L54 34" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="55" cy="33" r="3.4" fill="#f1c29b"/>
+            </g>
+            <circle cx="32" cy="28" r="13" fill="#f1c29b"/>
+            <path d="M19 27 C19 16, 45 16, 45 27 C42 22, 36 20, 32 23 C28 20, 22 22, 19 27 Z" fill="#6d4527"/>
+            <g class="ab-eye">
+              <circle cx="27.5" cy="29" r="1.9" fill="#1e293b"/>
+              <circle cx="36.5" cy="29" r="1.9" fill="#1e293b"/>
+            </g>
+            <path id="abigail-mouth" d="M28.5 34.5 Q32 38 35.5 34.5" fill="none" stroke="#9f3a3a" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </button>
+      <span class="abigail-name-chip">Abigail</span>
+      <button type="button" class="abigail-mini-btn" id="abigail-toggle-btn">Dudas</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  var DEFAULT_OR_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+  var DEFAULT_OR_MODEL = "auto-free";
+  var DEFAULT_MAX_TOKENS = 1024;
+  var MODELS_CACHE_TTL_MS = 1000 * 60 * 30;
+
+  var CURATED_FREE_MODELS = [
+    "openrouter/free",
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "google/gemma-3-27b-it:free",
+    "mistralai/mistral-small-3.1-24b-instruct:free",
+    "qwen/qwen3-235b-a22b:free",
+    "deepseek/deepseek-r1-0528:free"
+  ];
+
+  var LS_OR = {
+    endpoint: "contamaster_abigail_or_endpoint",
+    model: "contamaster_abigail_or_model",
+    maxTokens: "contamaster_abigail_or_maxtokens",
+    apiKey: "contamaster_abigail_or_apikey",
+    freePool: "contamaster_abigail_or_free_pool_v1"
+  };
+
+  var badModelsSession = {};
+
+  function getBubble() { return document.getElementById("assistant-msg"); }
+
+  function closeBubble() {
+    var b = getBubble();
+    if (!b) return;
+    b.classList.remove("open");
+    b.style.setProperty("display", "none", "important");
+  }
+
+  function openBubble() {
+    var b = getBubble();
+    if (!b) return;
+    b.classList.add("open");
+    b.style.setProperty("display", "block", "important");
+  }
+
+  function setText(title, html) {
+    var titleEl = document.getElementById("abigail-status-label");
+    var textEl = document.getElementById("abigail-bubble-text");
+    if (titleEl && title) titleEl.textContent = title;
+    if (textEl && html) textEl.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatAiReply(rawText) {
+    return escapeHtml(rawText)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/\n/g, "<br>");
+  }
+
+  function getPromptContext() {
+    var badge = document.getElementById("ch-badge");
+    var stmt = document.getElementById("ch-statement");
+    var concept = document.getElementById("lab-concept");
+    return {
+      topic: badge ? badge.textContent.trim() : "Contabilidad",
+      consigna: stmt ? stmt.textContent.replace(/^Consigna:\s*/i, "").trim() : (concept ? concept.value.trim() : "")
+    };
+  }
+
+  function replyForAsk(kind) {
+    var ctx = getPromptContext();
+    if (kind === "clasificacion") {
+      return "<strong>Cuentas (" + escapeHtml(ctx.topic) + "):</strong> Identificá qué cuentas intervienen en \"" + escapeHtml(ctx.consigna || "este movimiento") + "\" y clasificá si son Activo, Pasivo, Patrimonio Neto, Regularizadora o Resultado.";
+    }
+    if (kind === "partida-doble") {
+      return "<strong>Partida Doble:</strong> En todo asiento, la suma del <strong>Debe</strong> debe igualar a la suma del <strong>Haber</strong>.";
+    }
+    if (kind === "casi") {
+      return "<strong>¿Qué es \"¡Casi!\"?</strong> Significa que vas por buen camino, pero hay que ajustar cuenta, lado (Debe/Haber) o monto.";
+    }
+    return "<strong>Concepto clave (" + escapeHtml(ctx.topic) + "):</strong> Revisá el momento del hecho económico (devengamiento), qué entra o sale y cómo impacta en el patrimonio.";
+  }
+
+  var presetSelect = document.getElementById("abigail-or-preset");
+  var epInput = document.getElementById("abigail-or-endpoint");
+  var mdInput = document.getElementById("abigail-or-model");
+  var mtInput = document.getElementById("abigail-or-maxtokens");
+  var keyInput = document.getElementById("abigail-or-apikey");
+  var stEl = document.getElementById("abigail-or-status");
+
+  function syncPresetFromModelInput() {
+    if (!presetSelect || !mdInput) return;
+    var val = mdInput.value.trim();
+    var hasOpt = false;
+    for (var i = 0; i < presetSelect.options.length; i++) {
+      if (presetSelect.options[i].value === val && val !== "custom") {
+        hasOpt = true;
+        break;
+      }
+    }
+    presetSelect.value = hasOpt ? val : "custom";
+  }
+
+  if (presetSelect) {
+    presetSelect.addEventListener("change", function() {
+      if (presetSelect.value !== "custom" && mdInput) {
+        mdInput.value = presetSelect.value;
+      }
+      saveOrConfig();
+    });
+  }
+
+  if (mdInput) {
+    mdInput.addEventListener("input", syncPresetFromModelInput);
+  }
+
+  function readOrConfig() {
+    var ep = DEFAULT_OR_ENDPOINT;
+    var md = DEFAULT_OR_MODEL;
+    var mt = DEFAULT_MAX_TOKENS;
+    var key = "";
+    try {
+      ep = (localStorage.getItem(LS_OR.endpoint) || (epInput && epInput.value) || DEFAULT_OR_ENDPOINT).trim() || DEFAULT_OR_ENDPOINT;
+      md = (localStorage.getItem(LS_OR.model) || (mdInput && mdInput.value) || DEFAULT_OR_MODEL).trim() || DEFAULT_OR_MODEL;
+      var savedMt = Number(localStorage.getItem(LS_OR.maxTokens) || (mtInput && mtInput.value) || DEFAULT_MAX_TOKENS);
+      mt = (savedMt >= 128 && savedMt <= 16000) ? Math.floor(savedMt) : DEFAULT_MAX_TOKENS;
+      key = (localStorage.getItem(LS_OR.apiKey) || (keyInput && keyInput.value) || "").trim();
+    } catch (e) {}
+    return { endpoint: ep, model: md, maxTokens: mt, apiKey: key };
+  }
+
+  function getCachedFreePool() {
+    try {
+      var raw = localStorage.getItem(LS_OR.freePool);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.models) || !parsed.models.length) return null;
+      if (Date.now() - (parsed.fetchedAt || 0) > MODELS_CACHE_TTL_MS) return null;
+      return parsed.models;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveCachedFreePool(models) {
+    try {
+      localStorage.setItem(LS_OR.freePool, JSON.stringify({ fetchedAt: Date.now(), models: models }));
+    } catch (e) {}
+  }
+
+  function getModelsEndpointFromChatEndpoint(chatEndpoint) {
+    try {
+      var u = new URL(chatEndpoint || DEFAULT_OR_ENDPOINT);
+      if (u.pathname.indexOf("/chat/completions") !== -1) {
+        u.pathname = u.pathname.replace(/\/chat\/completions\/?$/, "/models");
+      } else {
+        u.pathname = "/api/v1/models";
+      }
+      u.search = "";
+      return u.toString();
+    } catch (e) {
+      return "https://openrouter.ai/api/v1/models";
+    }
+  }
+
+  function isTextChatFreeModel(m) {
+    if (!m || typeof m.id !== "string") return false;
+    var id = m.id.trim();
+    if (!id) return false;
+    var isFreeId = id.endsWith(":free") || id === "openrouter/free";
+    var p = m.pricing || {};
+    var isZeroPrice = String(p.prompt ?? "") === "0" && String(p.completion ?? "") === "0";
+    if (!isFreeId && !isZeroPrice) return false;
+
+    var arch = m.architecture || {};
+    var mod = String(arch.modality || "").toLowerCase();
+    var outMods = Array.isArray(arch.output_modalities) ? arch.output_modalities.map(function(x) { return String(x).toLowerCase(); }) : [];
+
+    if (outMods.length) {
+      var hasTextOut = outMods.indexOf("text") !== -1;
+      var onlyNonChatOut = outMods.every(function(x) { return x === "image" || x === "audio" || x === "video" || x === "embeddings"; });
+      if (!hasTextOut || onlyNonChatOut) return false;
+    } else if (mod) {
+      if (mod.indexOf("text") === -1 && mod.indexOf("->text") === -1) return false;
+      if (mod.indexOf("->image") !== -1 || mod.indexOf("->audio") !== -1 || mod.indexOf("->video") !== -1) return false;
+    }
+
+    var lowerId = id.toLowerCase();
+    if (lowerId.indexOf("embed") !== -1 || lowerId.indexOf("whisper") !== -1 || lowerId.indexOf("tts") !== -1 || lowerId.indexOf("flux") !== -1 || lowerId.indexOf("stable-diffusion") !== -1) {
+      return false;
+    }
+    return true;
+  }
+
+  async function fetchFreeModelsList(chatEndpoint, apiKey, forceRefresh) {
+    if (!forceRefresh) {
+      var cached = getCachedFreePool();
+      if (cached && cached.length) return cached;
+    }
+
+    var modelsUrl = getModelsEndpointFromChatEndpoint(chatEndpoint);
+    var headers = { "Content-Type": "application/json" };
+    if (apiKey) {
+      headers["Authorization"] = "Bearer " + apiKey;
+      headers["HTTP-Referer"] = window.location.origin || "https://contamaster.local";
+      headers["X-Title"] = "ContaMaster PRO";
+    }
+
+    try {
+      var resp = await fetch(modelsUrl, { method: "GET", headers: headers });
+      var data = await resp.json().catch(function() { return {}; });
+      var list = Array.isArray(data && data.data) ? data.data : [];
+      var filtered = list.filter(isTextChatFreeModel).map(function(m) { return m.id; });
+      var unique = [];
+      for (var i = 0; i < filtered.length; i++) {
+        if (unique.indexOf(filtered[i]) === -1) unique.push(filtered[i]);
+      }
+      if (unique.length) {
+        if (unique.indexOf("openrouter/free") === -1) unique.unshift("openrouter/free");
+        saveCachedFreePool(unique);
+        return unique;
+      }
+    } catch (e) {}
+
+    return CURATED_FREE_MODELS.slice();
+  }
+
+  async function buildCandidateModels(cfg, forceRefresh) {
+    var pool = await fetchFreeModelsList(cfg.endpoint, cfg.apiKey, Boolean(forceRefresh));
+    var candidates = [];
+
+    function addIfOk(modelId) {
+      var id = String(modelId || "").trim();
+      if (!id) return;
+      if (badModelsSession[id]) return;
+      if (candidates.indexOf(id) === -1) candidates.push(id);
+    }
+
+    if (cfg.model && cfg.model !== "auto-free") {
+      addIfOk(cfg.model);
+    }
+    for (var i = 0; i < pool.length; i++) {
+      addIfOk(pool[i]);
+    }
+    for (var j = 0; j < CURATED_FREE_MODELS.length; j++) {
+      addIfOk(CURATED_FREE_MODELS[j]);
+    }
+
+    if (!candidates.length) {
+      badModelsSession = {};
+      return CURATED_FREE_MODELS.slice();
+    }
+    return candidates;
+  }
+
+  function refreshOrStatus() {
+    var cfg = readOrConfig();
+    if (epInput && !epInput.value) epInput.value = cfg.endpoint;
+    if (mdInput && !mdInput.value) mdInput.value = cfg.model;
+    if (mtInput && !mtInput.value) mtInput.value = String(cfg.maxTokens);
+    if (keyInput && !keyInput.value && cfg.apiKey) keyInput.value = cfg.apiKey;
+    syncPresetFromModelInput();
+    if (stEl) {
+      var pool = getCachedFreePool();
+      var poolInfo = pool ? (" · pool :free: " + pool.length) : "";
+      if (cfg.apiKey) {
+        stEl.textContent = "API activa · Modelo: " + cfg.model + " · max_tokens: " + cfg.maxTokens + poolInfo;
+        stEl.style.color = "var(--ok)";
+      } else {
+        stEl.textContent = "Modo respaldo local activo (sin clave guardada)" + poolInfo + ".";
+        stEl.style.color = "var(--warn)";
+      }
+    }
+  }
+
+  function saveOrConfig() {
+    var ep = (epInput ? epInput.value.trim() : "") || DEFAULT_OR_ENDPOINT;
+    var md = (mdInput ? mdInput.value.trim() : "") || DEFAULT_OR_MODEL;
+    var rawMt = mtInput ? Number(mtInput.value) : DEFAULT_MAX_TOKENS;
+    var mt = (rawMt >= 128 && rawMt <= 16000) ? Math.floor(rawMt) : DEFAULT_MAX_TOKENS;
+    var key = keyInput ? keyInput.value.trim() : "";
+    try {
+      localStorage.setItem(LS_OR.endpoint, ep);
+      localStorage.setItem(LS_OR.model, md);
+      localStorage.setItem(LS_OR.maxTokens, String(mt));
+      if (key) localStorage.setItem(LS_OR.apiKey, key);
+      else localStorage.removeItem(LS_OR.apiKey);
+    } catch (e) {}
+    refreshOrStatus();
+  }
+
+  function clearOrKey() {
+    try { localStorage.removeItem(LS_OR.apiKey); } catch (e) {}
+    if (keyInput) keyInput.value = "";
+    refreshOrStatus();
+  }
+
+  function localFallbackReply(question) {
+    var q = String(question || "").toLowerCase();
+    var rules = (window.AbigailBrain && Array.isArray(window.AbigailBrain.reglasCache)) ? window.AbigailBrain.reglasCache : [];
+    var rulesHint = rules.length ? ("<br><small class='muted'>Reglas activas en nube: " + rules.length + ".</small>") : "";
+    if (q.indexOf("arqueo") !== -1 || q.indexOf("faltante") !== -1 || q.indexOf("sobrante") !== -1) {
+      return "<strong>Arqueo de Caja:</strong> Compará el efectivo contado con el saldo contable de <em>Caja</em>. Faltante: <em>Faltante de Caja</em> (Debe / RN) a <em>Caja</em> (Haber). Sobrante: <em>Caja</em> (Debe / A+) a <em>Sobrante de Caja</em> (Haber / RP)." + rulesHint;
+    }
+    if (q.indexOf("prevision") !== -1 || q.indexOf("deudor") !== -1 || q.indexOf("moroso") !== -1) {
+      return "<strong>Depuración / Previsión:</strong> Reclasificá créditos vencidos a <em>Deudores Morosos</em> o <em>Deudores en Gestión Judicial</em>, y usá <em>Previsión Deudores Incobrables</em> (Regularizadora de Activo) cuando corresponda." + rulesHint;
+    }
+    if (q.indexOf("deveng") !== -1) {
+      return "<strong>Devengado:</strong> Los ingresos y gastos se reconocen en el período en que ocurren los hechos que los generan, sin importar cuándo se cobren o paguen." + rulesHint;
+    }
+    if (q.indexOf("amort") !== -1 || q.indexOf("depreci") !== -1) {
+      return "<strong>Amortización / Depreciación:</strong> Se debita la cuenta de resultado (ej.: <em>Depreciación de Rodados</em>) y se acredita la regularizadora (<em>Depreciación Acumulada Rodados</em>)." + rulesHint;
+    }
+    return "<strong>Respuesta local de Abigail:</strong> Pegá tu API Key de OpenRouter y elegí un modelo <em>:free</em> o <em>auto-free</em> abajo para respuestas con IA, o revisá que Debe = Haber en <em>" + escapeHtml(getPromptContext().topic) + "</em>." + rulesHint;
+  }
+
+  async function llamarOpenRouterConRotacion(question, ctx, onAttempt) {
+    var cfg = readOrConfig();
+    if (!cfg.apiKey) {
+      return { html: localFallbackReply(question), mode: "local" };
+    }
+
+    var baseSystemPrompt = [
+      "Sos Abigail, tutora de contabilidad argentina para estudiantes secundarios y universitarios.",
+      "Respondé en español claro, breve y pedagógico usando partida doble (Debe/Haber) y clasificación de cuentas (Activo, Pasivo, Patrimonio Neto, Regularizadora, Resultado Positivo, Resultado Negativo).",
+      ctx.topic ? "Tema actual: " + ctx.topic : "",
+      ctx.consigna ? "Consigna actual: " + ctx.consigna : ""
+    ].filter(Boolean).join("\n");
+
+    var systemPrompt = window.AbigailBrain && typeof window.AbigailBrain.inyectarReglasEnSystemPrompt === "function"
+      ? await window.AbigailBrain.inyectarReglasEnSystemPrompt(baseSystemPrompt)
+      : baseSystemPrompt;
+
+    var candidates = await buildCandidateModels(cfg, false);
+    var maxTries = Math.min(candidates.length, 6);
+    var lastError = null;
+
+    for (var i = 0; i < maxTries; i++) {
+      var candidateModel = candidates[i];
+      if (typeof onAttempt === "function") {
+        onAttempt(candidateModel, i + 1, maxTries);
+      }
+      try {
+        var resp = await fetch(cfg.endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + cfg.apiKey,
+            "HTTP-Referer": window.location.origin || "https://contamaster.local",
+            "X-Title": "ContaMaster PRO"
+          },
+          body: JSON.stringify({
+            model: candidateModel,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: question }
+            ],
+            max_tokens: cfg.maxTokens,
+            temperature: 0.3
+          })
+        });
+
+        var data = await resp.json().catch(function() { return {}; });
+        if (!resp.ok) {
+          var errMsg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + resp.status);
+          throw new Error(errMsg);
+        }
+
+        var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!content || !String(content).trim()) {
+          throw new Error("Respuesta vacía del modelo.");
+        }
+
+        var usedModel = (data && data.model) ? data.model : candidateModel;
+        if (cfg.model === "auto-free" && mdInput) {
+          mdInput.value = usedModel;
+          try { localStorage.setItem(LS_OR.model, usedModel); } catch (e) {}
+          refreshOrStatus();
+        }
+        return { html: formatAiReply(String(content).trim()), mode: "openrouter", usedModel: usedModel };
+      } catch (err) {
+        lastError = err;
+        badModelsSession[candidateModel] = true;
+      }
+    }
+
+    throw lastError || new Error("No se obtuvo respuesta de los modelos :free disponibles.");
+  }
+
+  async function refreshFreeModelsManual() {
+    saveOrConfig();
+    var cfg = readOrConfig();
+    badModelsSession = {};
+    openBubble();
+    setText("Abigail · Actualizando :free", "<span class='muted'>Consultando /api/v1/models...</span>");
+    var list = await fetchFreeModelsList(cfg.endpoint, cfg.apiKey, true);
+    refreshOrStatus();
+    setText("Abigail · Modelos :free listos", "Se actualizaron <strong>" + list.length + "</strong> modelos gratis de texto/chat (ej.: <code>" + escapeHtml(list.slice(0, 3).join(", ")) + "</code>).");
+  }
+
+  async function testOpenRouter() {
+    saveOrConfig();
+    var cfg = readOrConfig();
+    openBubble();
+    if (!cfg.apiKey) {
+      setText("Abigail · Sin clave", "Pegá tu API Key de OpenRouter antes de probar la conexión.");
+      return;
+    }
+    setText("Abigail · Probando API...", "<span class='muted'>Probando conexión con rotación :free...</span>");
+    try {
+      var res = await llamarOpenRouterConRotacion(
+        "Respondé brevemente en una oración: Conexión exitosa con Abigail.",
+        { topic: "Prueba", consigna: "" },
+        function(m, idx, total) {
+          setText("Abigail · Probando (" + idx + "/" + total + ")", "<span class='muted'>Probando modelo <code>" + escapeHtml(m) + "</code>...</span>");
+        }
+      );
+      setText("Abigail · Conectada (" + (res.usedModel || cfg.model) + ")", res.html);
+    } catch (err) {
+      setText("Abigail · Error de API", "Error al conectar: <strong>" + escapeHtml(err.message) + "</strong><br><small class='muted'>Tip: tocá 'Actualizar :free' o verificá tu clave de OpenRouter.</small>");
+    }
+  }
+
+  async function sendLiveChatQuestion() {
+    saveOrConfig();
+    var inputEl = document.getElementById("abigail-chat-input");
+    var question = inputEl ? inputEl.value.trim() : "";
+    if (!question) return;
+
+    var ctx = getPromptContext();
+    openBubble();
+    var cfg = readOrConfig();
+
+    if (!cfg.apiKey) {
+      var localReply = localFallbackReply(question);
+      setText("Abigail · Modo local", localReply);
+      if (inputEl) inputEl.value = "";
+      window.ContaMasterCloud?.guardarBitacora?.({
+        temaContable: ctx.topic, mensajeAlumno: question, respuestaAsistente: localReply,
+        contexto: { consigna: ctx.consigna, modo: "local" }
+      });
+      return;
+    }
+
+    setText("Abigail · Pensando...", "<span class='muted'>Cargando reglas y consultando modelos :free...</span>");
+
+    try {
+      var aiRes = await llamarOpenRouterConRotacion(
+        question,
+        ctx,
+        function(m, idx, total) {
+          setText("Abigail · Rotando (" + idx + "/" + total + ")", "<span class='muted'>Consultando <code>" + escapeHtml(m) + "</code>...</span>");
+        }
+      );
+      setText("Abigail · " + (aiRes.usedModel || cfg.model), aiRes.html);
+      if (inputEl) inputEl.value = "";
+      window.ContaMasterCloud?.guardarBitacora?.({
+        temaContable: ctx.topic, mensajeAlumno: question, respuestaAsistente: aiRes.html,
+        contexto: { consigna: ctx.consigna, modo: "openrouter", model: aiRes.usedModel || cfg.model, maxTokens: cfg.maxTokens }
+      });
+    } catch (err) {
+      var fallback = localFallbackReply(question);
+      setText("Abigail · Respaldo local", fallback + "<br><small class='muted'>Error API: " + escapeHtml(err.message) + "</small>");
+      window.ContaMasterCloud?.guardarBitacora?.({
+        temaContable: ctx.topic, mensajeAlumno: question, respuestaAsistente: fallback,
+        contexto: { consigna: ctx.consigna, modo: "respaldo_offline", error: err.message }
+      });
+    }
+  }
+
+  document.getElementById("abigail-or-save")?.addEventListener("click", saveOrConfig);
+  document.getElementById("abigail-or-refresh-models")?.addEventListener("click", refreshFreeModelsManual);
+  document.getElementById("abigail-or-test")?.addEventListener("click", testOpenRouter);
+  document.getElementById("abigail-or-clear")?.addEventListener("click", clearOrKey);
+
+  document.addEventListener("click", function(ev) {
+    var target = ev.target;
+    if (!target) return;
+    if (target.id === "abigail-close-btn" || (target.closest && target.closest("#abigail-close-btn"))) {
+      ev.preventDefault(); ev.stopPropagation(); closeBubble(); return;
+    }
+    if (target.id === "abigail-toggle-btn" || (target.closest && target.closest("#abigail-toggle-btn"))) {
+      ev.preventDefault(); ev.stopPropagation();
+      var b = getBubble();
+      if (b && b.classList.contains("open")) closeBubble();
+      else {
+        setText("Abigail · Dudas", "<strong>Dudas y chat:</strong> Escribí tu pregunta o tocá una consulta rápida:");
+        openBubble();
+        window.AbigailBrain?.renderizarReglasAbigail?.();
+      }
+      return;
+    }
+    if (target.id === "abigail-chat-send" || (target.closest && target.closest("#abigail-chat-send"))) {
+      ev.preventDefault(); ev.stopPropagation();
+      sendLiveChatQuestion();
+      return;
+    }
+    var askBtn = target.closest ? target.closest("#assistant-msg .abigail-quick-prompts button[data-ask]") : null;
+    if (askBtn) {
+      ev.preventDefault(); ev.stopPropagation();
+      var askKind = askBtn.getAttribute("data-ask");
+      var askHtml = replyForAsk(askKind);
+      var ctx = getPromptContext();
+      setText("Abigail · Respuesta", askHtml);
+      openBubble();
+      window.ContaMasterCloud?.guardarBitacora?.({
+        temaContable: ctx.topic, mensajeAlumno: "[Atajo: " + askKind + "]",
+        respuestaAsistente: askHtml, contexto: { consigna: ctx.consigna, modo: "atajo" }
+      });
+    }
+  }, true);
+
+  refreshOrStatus();
+})();
+</script>
+
+<!-- ==================== PERSISTENCIA SUPABASE (ABIGAIL BRAIN + CONTAMASTER) ==================== -->
+<script>
+(() => {
+  const SUPABASE_URL = "https://rjmrryxqaebslgkzyaae.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__r0xSDMIs_-GYpM3AAvgLg_TNcwi4NP";
+  const BRAIN_LOCAL_CACHE_KEY = "contamaster_abigail_brain_cache_v1";
+
+  const tieneClavePublica = () =>
+    Boolean(SUPABASE_PUBLISHABLE_KEY) &&
+    !SUPABASE_PUBLISHABLE_KEY.includes("PEGA AQUI TU CLAVE PUBLICA");
+
+  const dbCliente =
+    window.supabase && typeof window.supabase.createClient === "function"
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+  let brainRulesCache = [];
+  try {
+    const cached = JSON.parse(localStorage.getItem(BRAIN_LOCAL_CACHE_KEY) || "[]");
+    if (Array.isArray(cached)) brainRulesCache = cached;
+  } catch {}
+
+  function saveBrainLocalCache(list) {
+    brainRulesCache = Array.isArray(list) ? list : [];
+    try { localStorage.setItem(BRAIN_LOCAL_CACHE_KEY, JSON.stringify(brainRulesCache)); } catch {}
+  }
+
+  function escapeBrainHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function obtenerReglasAbigail() {
+    if (!tieneClavePublica() || !dbCliente) return brainRulesCache;
+    try {
+      const { data, error } = await dbCliente
+        .from("abigail_conocimiento")
+        .select("*")
+        .order("id", { ascending: false });
+      if (error) {
+        console.warn("Supabase abigail_conocimiento (select):", error.message);
+        return brainRulesCache;
+      }
+      saveBrainLocalCache(data || []);
+      return brainRulesCache;
+    } catch (e) {
+      console.warn("Supabase abigail_conocimiento error:", e.message);
+      return brainRulesCache;
+    }
+  }
+
+  async function guardarReglaAbigail(tema, regla) {
+    const cleanTema = String(tema || "General").trim() || "General";
+    const cleanRegla = String(regla || "").trim();
+    if (!cleanRegla) return null;
+
+    if (!tieneClavePublica() || !dbCliente) {
+      const localItem = { id: "local-" + Date.now(), tema: cleanTema, regla: cleanRegla, creado_en: new Date().toISOString() };
+      saveBrainLocalCache([localItem, ...brainRulesCache]);
+      return localItem;
+    }
+
+    const { data, error } = await dbCliente
+      .from("abigail_conocimiento")
+      .insert([{ tema: cleanTema, regla: cleanRegla }])
+      .select();
+
+    if (error) {
+      console.warn("Supabase abigail_conocimiento (insert):", error.message);
+      return null;
+    }
+
+    const inserted = data && data[0] ? data[0] : { id: Date.now(), tema: cleanTema, regla: cleanRegla };
+    saveBrainLocalCache([inserted, ...brainRulesCache]);
+    return inserted;
+  }
+
+  async function borrarReglaAbigail(id) {
+    if (!id) return false;
+    if (!tieneClavePublica() || !dbCliente || String(id).startsWith("local-")) {
+      saveBrainLocalCache(brainRulesCache.filter(r => String(r.id) !== String(id)));
+      return true;
+    }
+    const { error } = await dbCliente
+      .from("abigail_conocimiento")
+      .delete()
+      .eq("id", id);
+    if (error) {
+      console.warn("Supabase abigail_conocimiento (delete):", error.message);
+      return false;
+    }
+    saveBrainLocalCache(brainRulesCache.filter(r => String(r.id) !== String(id)));
+    return true;
+  }
+
+  async function inyectarReglasEnSystemPrompt(promptBase) {
+    const reglas = await obtenerReglasAbigail();
+    if (!Array.isArray(reglas) || !reglas.length) return promptBase;
+    const formatted = reglas
+      .map((item, idx) => `${idx + 1}. [${item.tema || "General"}]: ${item.regla}`)
+      .join("\n");
+    return `${promptBase}\n\nREGLAS Y CORRECCIONES GUARDADAS EN NUBE POR EL USUARIO (APLICAR SIEMPRE CON PRIORIDAD):\n${formatted}`;
+  }
+
+  async function renderizarReglasAbigail(forceFetch = false) {
+    const statusEl = document.getElementById("abigail-brain-status");
+    const listEl = document.getElementById("abigail-rules-list");
+    if (!listEl) return;
+
+    if (statusEl) statusEl.textContent = "Sincronizando con Supabase...";
+    const rules = forceFetch ? await obtenerReglasAbigail() : (brainRulesCache.length ? brainRulesCache : await obtenerReglasAbigail());
+
+    if (statusEl) {
+      statusEl.textContent = rules.length
+        ? `${rules.length} regla(s) activa(s) en nube para Abigail.`
+        : "Sin reglas guardadas aún. ¡Enseñale algo nuevo!";
+    }
+
+    if (!rules.length) {
+      listEl.innerHTML = `<div class="muted" style="font-size:0.72rem;">Todavía no cargaste reglas o correcciones.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = rules.map(r => `
+      <div class="abigail-rule-item">
+        <div class="abigail-rule-top">
+          <span>${escapeBrainHtml(r.tema || "General")}</span>
+          <button type="button" class="abigail-mini-btn danger-btn abigail-del-rule-btn" data-rule-id="${escapeBrainHtml(r.id)}" title="Borrar regla">✕</button>
+        </div>
+        <div style="margin-top:3px; color:var(--text);">${escapeBrainHtml(r.regla)}</div>
+      </div>
+    `).join("");
+
+    listEl.querySelectorAll(".abigail-del-rule-btn").forEach(btn => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const ruleId = btn.getAttribute("data-rule-id");
+        const ok = await borrarReglaAbigail(ruleId);
+        if (ok) {
+          await renderizarReglasAbigail(false);
+        } else {
+          alert("No se pudo borrar la regla en Supabase.");
+        }
+      });
+    });
+  }
+
+  document.getElementById("abigail-rule-save")?.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const topicEl = document.getElementById("abigail-rule-topic");
+    const ruleEl = document.getElementById("abigail-rule-text");
+    const tema = topicEl ? topicEl.value.trim() : "General";
+    const regla = ruleEl ? ruleEl.value.trim() : "";
+    if (!regla) {
+      alert("Escribí qué regla o corrección querés enseñarle a Abigail.");
+      return;
+    }
+    const saved = await guardarReglaAbigail(tema, regla);
+    if (saved) {
+      if (topicEl) topicEl.value = "";
+      if (ruleEl) ruleEl.value = "";
+      await renderizarReglasAbigail(false);
+    } else {
+      alert("No se pudo guardar en abigail_conocimiento. Verificá la tabla y las políticas RLS en Supabase.");
+    }
+  });
+
+  document.getElementById("abigail-rule-reload")?.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    await renderizarReglasAbigail(true);
+  });
+
+  function leerMetricasActuales() {
+    const puntos = Number(document.getElementById("stat-points")?.textContent) || 0;
+    const resueltosTexto = document.getElementById("stat-solved")?.textContent || "0/50";
+    const resueltosNum = Number(resueltosTexto.split("/")[0]) || 0;
+    let nivelActual = "principiante";
+    if (resueltosNum >= 30) nivelActual = "experimentado";
+    else if (resueltosNum >= 12) nivelActual = "intermedio";
+
+    let temasCompletados = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem("contamaster_pro_v9_state") || "{}");
+      const solvedIds = Object.entries(raw.challenges || {})
+        .filter(([, v]) => v && v.status === "solved")
+        .map(([k]) => `desafio_${k}`);
+      const medalLevels = Object.entries(raw.medals || {})
+        .filter(([, v]) => v && v.passed)
+        .map(([lvl]) => `nivel_${lvl}`);
+      temasCompletados = [...medalLevels, ...solvedIds];
+    } catch {}
+
+    return { alumno: "Hernán", nivelActual, puntajeTotal: puntos, temasCompletados };
+  }
+
+  async function guardarProgreso(datos = {}) {
+    if (!tieneClavePublica() || !dbCliente) return null;
+    const base = leerMetricasActuales();
+    const fila = {
+      alumno: datos.alumno || base.alumno,
+      nivel_actual: datos.nivelActual || base.nivelActual,
+      puntaje_total: typeof datos.puntajeTotal === "number" ? datos.puntajeTotal : base.puntajeTotal,
+      temas_completados: Array.isArray(datos.temasCompletados) ? datos.temasCompletados : base.temasCompletados
+    };
+    const { data, error } = await dbCliente.from("alumno_progreso").insert([fila]).select();
+    if (error) { console.warn("Supabase alumno_progreso:", error.message); return null; }
+    return data && data[0] ? data[0] : null;
+  }
+
+  async function guardarPartida(partida = {}) {
+    if (!tieneClavePublica() || !dbCliente) return null;
+    const fila = {
+      alumno: partida.alumno || "Hernán",
+      tema_contable: partida.temaContable || "asientos_diario",
+      dificultad: partida.dificultad || "inicial",
+      aciertos: Number(partida.aciertos) || 0,
+      casi_aciertos: Number(partida.casiAciertos) || 0,
+      intentos: Number(partida.intentos) || 1,
+      resuelto: Boolean(partida.resuelto),
+      detalle_ejercicio: partida.detalleEjercicio || {}
+    };
+    const { data, error } = await dbCliente.from("partidas_contables").insert([fila]).select();
+    if (error) { console.warn("Supabase partidas_contables:", error.message); return null; }
+    return data && data[0] ? data[0] : null;
+  }
+
+  async function guardarBitacora(bitacora = {}) {
+    if (!tieneClavePublica() || !dbCliente) return null;
+    const fila = {
+      alumno: bitacora.alumno || "Hernán",
+      tema_contable: bitacora.temaContable || "general",
+      mensaje_alumno: bitacora.mensajeAlumno || "",
+      respuesta_asistente: bitacora.respuestaAsistente || "",
+      contexto: bitacora.contexto || {}
+    };
+    const { data, error } = await dbCliente.from("bitacora_asistente").insert([fila]).select();
+    if (error) { console.warn("Supabase bitacora_asistente:", error.message); return null; }
+    return data && data[0] ? data[0] : null;
+  }
+
+  async function obtenerProgreso(nombreAlumno = "Hernán") {
+    if (!tieneClavePublica() || !dbCliente) return [];
+    const { data, error } = await dbCliente
+      .from("alumno_progreso")
+      .select("*")
+      .eq("alumno", nombreAlumno)
+      .order("created_at", { ascending: false })
+      .limit(10);
+    if (error) { console.warn("Supabase consulta:", error.message); return []; }
+    return data || [];
+  }
+
+  async function syncProgressSnapshot(extra = {}) {
+    if (!tieneClavePublica()) return;
+    const base = leerMetricasActuales();
+    const temas = extra.temaActual ? [...new Set([...base.temasCompletados, extra.temaActual])] : base.temasCompletados;
+    await guardarProgreso({ ...base, temasCompletados: temas });
+  }
+
+  document.getElementById("btn-cloud-sync")?.addEventListener("click", async () => {
+    if (!tieneClavePublica()) {
+      alert("Falta configurar la clave pública de Supabase.");
+      return;
+    }
+    const res = await syncProgressSnapshot({ sincronizadoManual: true });
+    await renderizarReglasAbigail(true);
+    if (res) alert("Progreso y reglas de Abigail sincronizados con Supabase.");
+    else alert("No se pudo sincronizar. Revisá tu clave pública o las políticas RLS de Supabase.");
+  });
+
+  window.ContaMasterCloud = {
+    guardarProgreso,
+    guardarPartida,
+    guardarBitacora,
+    obtenerProgreso,
+    syncProgressSnapshot
+  };
+
+  window.AbigailBrain = {
+    get reglasCache() { return brainRulesCache; },
+    obtenerReglasAbigail,
+    guardarReglaAbigail,
+    borrarReglaAbigail,
+    inyectarReglasEnSystemPrompt,
+    renderizarReglasAbigail
+  };
+
+  renderizarReglasAbigail(true);
+})();
+</script>
+</body>
+</html>
